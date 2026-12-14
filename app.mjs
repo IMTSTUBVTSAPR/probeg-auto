@@ -192,7 +192,7 @@ main.onclick=e=>{
     }
     return s
   }
-  $('[role=alert]').textContent=''
+  $('dialog [role=alert]').textContent=''
   dialog.dataset.origin=e.target.dataset.action
   dialog.showModal()
   const focus=form.querySelector('input')||$('#cancel')
@@ -211,7 +211,11 @@ form.onsubmit=async e=>{
     const target=Array.from(main.querySelectorAll('button')).find(b=>b.dataset.action===previousAction)
     const fallback=previousAction.startsWith('erase')?'repair':'task'
     ;(target||main.querySelector('[data-action="'+fallback+'"]'))?.focus({preventScroll:true})}
-  catch(err){$('[role=alert]').textContent=err.message}
+  catch(err){
+    const alert=$('dialog [role=alert]')
+    alert.textContent=err.message
+    alert.focus()
+  }
   finally{submit.disabled=false}
 }
 try{state=await api();render()}catch(err){main.textContent=err.message}
