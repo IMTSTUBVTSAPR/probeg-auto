@@ -27,3 +27,8 @@ test("Ограничивать выборку показаниями одоме�
   assert.ok(history.matches(other,{low:'500',high:'500'}))
   assert.ok(!history.matches(row,{high:'0'}))
 })
+
+test("Задавать диапазон общей стоимости визита",()=>{
+  assert.ok(history.matches(row,{min:'400'}))
+  assert.ok(!history.matches(row,{max:'399'}))
+})
