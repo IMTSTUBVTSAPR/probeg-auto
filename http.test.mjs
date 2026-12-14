@@ -101,3 +101,10 @@ test("Проверить одновременную отправку двух п
   const winner=await responses.find(r=>r.ok).json()
   assert.deepEqual(await (await request()).json(),winner)
 })
+
+test("Хранить предыдущую версию журнала перед атомарной заменой",async()=>{
+  const state=await (await request()).json()
+  const res=await put(JSON.stringify(state))
+  assert.ok(res.ok)
+  assert.deepEqual(JSON.parse(fs.readFileSync(dir+'/journal.json.bak')),state)
+})

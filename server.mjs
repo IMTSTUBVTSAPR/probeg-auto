@@ -6,7 +6,11 @@ const dir = process.env.DATA_DIR || 'data'
 fs.mkdirSync(dir,{recursive:true})
 const file = dir+'/journal.json'
 function save(state){
-  fs.writeFileSync(file+'.tmp',JSON.stringify(state))
+  fs.writeFileSync(file+'.tmp',JSON.stringify(state),{flush:true})
+  if(fs.existsSync(file)){
+    fs.copyFileSync(file,file+'.bak.tmp')
+    fs.renameSync(file+'.bak.tmp',file+'.bak')
+  }
   fs.renameSync(file+'.tmp',file)
 }
 if(!fs.existsSync(file)) save(demo())
