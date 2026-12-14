@@ -17,7 +17,7 @@ function task({t,i,days,km,date:d,rank},compact=false){
   const left=[t.days&&date(d)+' ('+n(days)+' дн.)',t.distance&&n(t.km+t.distance)+' км ('+n(km)+' км)'].filter(Boolean)
   return `<article><div><small class="${rank<=0?'red':''}">${rank<=0?'Пора пройти ТО':rank<=0.15?'Скоро':'По плану'}</small>
     <h3>${esc(t.name)}</h3>${left.join('<br>')}</div>
-    ${compact?'<a href="#tasks">Все ТО ↓</a>':'<div>'+btn('task:'+i,'Изменить')+btn('done:'+i,'Выполнено')+btn('remove:'+i,'Удалить')+'</div>'}</article>`
+    ${compact?'<a href="#tasks">Все ТО ↓</a>':'<div>'+btn('task:'+i,'Изменить','',t.name)+btn('done:'+i,'Выполнено','',t.name)+btn('remove:'+i,'Удалить','',t.name)+'</div>'}</article>`
 }
 let noticeTimer
 function notify(message){
