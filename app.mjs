@@ -18,7 +18,7 @@ function task({t,i,days,km,date:d,rank},compact=false){
     (amount<0?'просрочено на ':'осталось ')+n(Math.abs(amount))+' '+unit
   const left=[t.days&&date(d)+' ('+remaining(days,'дн.')+')',t.distance&&n(t.km+t.distance)+' км ('+remaining(km,'км')+')'].filter(Boolean)
   const steps=[t.days&&n(t.days)+' дн.',t.distance&&n(t.distance)+' км'].filter(Boolean)
-  return `<article><div><small class="${rank<=0?'red':''}">${rank<=0?'Пора пройти ТО':rank<=0.15?'Скоро':'По плану'}</small>
+  return `<article data-rank="${rank}"><div><small class="${rank<=0?'red':''}">${rank<=0?'Пора пройти ТО':rank<=0.15?'Скоро':'По плану'}</small>
     <h3>${esc(t.name)}</h3>${compact?'':'<p>Последнее ТО: '+date(t.date)+' · '+n(t.km)+' км<br>Интервал: '+steps.join(' или ')+'</p>'}${left.join('<br>')}<progress aria-label="Пройденная доля интервала" max="100" value="${Math.round(100*(1-Math.max(0,rank)))}"></progress></div>
     ${compact?'<a href="#tasks">Все ТО ↓</a>':'<div>'+btn('task:'+i,'Изменить','',t.name)+btn('done:'+i,'Выполнено','',t.name)+btn('remove:'+i,'Удалить','',t.name)+'</div>'}</article>`
 }
@@ -129,6 +129,8 @@ function render(){
     <section id="tasks" tabindex="-1"><div class="row"><h2>Обслуживание · ${queue.length}</h2>${btn('task','＋ Напоминание')}</div>
     <p>Пора пройти: ${queue.filter(x=>x.rank<=0).length} · Скоро: ${queue.filter(x=>x.rank>0&&x.rank<=0.15).length}</p>
     Срок наступит по первому из двух условий. В скобках указан остаток.
+    <label>Показать<select id="urgency"><option value="">Все напоминания</option><option value="due">Пора пройти</option><option value="near">В пределах 15% интервала</option></select></label>
+    <p id="noTasks" hidden>По этому условию напоминаний нет.</p>
     ${queue.map(x=>task(x)).join('')||'<p>Напоминаний пока нет. Добавьте первое ТО, чтобы увидеть его срок.</p>'}</section>`
   for(const [k,v] of previous)$('#filters').elements.namedItem(k).value=v
   $('#print').onclick=()=>window.print()
@@ -151,6 +153,15 @@ function render(){
       state=await api(data)
       render()
     }catch(error){$('#fileError').textContent=error.message}
+  }
+  $('#urgency').onchange=()=>{
+    const mode=$('#urgency').value
+    let visible=0
+    for(const node of main.querySelectorAll('#tasks article')){
+      node.hidden=mode==='due'?node.dataset.rank>0:mode==='near'?node.dataset.rank>0.15:false
+      if(!node.hidden)visible++
+    }
+    $('#noTasks').hidden=visible>0||!queue.length
   }
   $('#period').onchange=filterHistory
   $('#filters').oninput=filterHistory
