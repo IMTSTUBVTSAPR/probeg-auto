@@ -225,6 +225,20 @@ main.onclick=e=>{
     form.elements.namedItem('km').after('Минимум по записям: '+n(floor)+' км')
   }
   if(group==='task'){
+    const presets=document.createElement('div')
+    presets.textContent='Быстрый выбор: '
+    for(const [days,km] of [[180,0],[365,10000],[0,15000]]){
+      const button=document.createElement('button')
+      button.type='button'
+      button.textContent=[days&&days+' дн.',km&&n(km)+' км'].filter(Boolean).join(' / ')
+      button.onclick=()=>{
+        form.elements.namedItem('days').value=days
+        form.elements.namedItem('distance').value=km
+        form.elements.namedItem('days').dispatchEvent(new Event('input'))
+      }
+      presets.append(button)
+    }
+    $('dialog section').append(presets)
     const preview=document.createElement('output')
     $('dialog section').append(preview)
     const updateDeadline=()=>{
