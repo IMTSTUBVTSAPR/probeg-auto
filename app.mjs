@@ -76,6 +76,7 @@ function filterHistory(){
   $('#empty').hidden=!state.records.length||found>0
 }
 function render(){
+  const selectedUrgency=$('#urgency')?.value||''
   const previous=$('#filters')?new FormData($('#filters')):[]
   const {car:c,records,sample}=state
   const queue=schedule(state)
@@ -163,6 +164,8 @@ function render(){
     }
     $('#noTasks').hidden=visible>0||!queue.length
   }
+  $('#urgency').value=selectedUrgency
+  $('#urgency').onchange()
   $('#period').onchange=filterHistory
   $('#filters').oninput=filterHistory
   $('#filters').onreset=()=>queueMicrotask(filterHistory)
