@@ -1,4 +1,4 @@
-import {today,expenses,schedule,matches,order,report} from './model.mjs'
+import {today,expenses,schedule,matches,order,report,periods} from './model.mjs'
 const $=q=>document.querySelector(q)
 const main=$('main'), dialog=$('dialog'), form=$('dialog form')
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -49,6 +49,9 @@ function filterHistory(){
     ,['В месяц за период',rub(stats.monthly)]
   ]
   $('#report dl').innerHTML=metrics.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')
+  const groups=periods(visible)
+  const max=Math.max(1,...groups.map(g=>g[1]))
+  $('#chart').innerHTML=groups.map(([k,v])=>`<label class="bar">${k}<meter max="${max}" value="${v}"></meter>${rub(v)}</label>`).join('')
   $('#report').hidden=!found
   $('#empty').hidden=!state.records.length||found>0
 }
@@ -92,7 +95,7 @@ function render(){
 <button type="reset">Сбросить фильтры</button>
 </div></form>
     <div id="found" role="status"></div>
-    <details id="report"><summary>Статистика выборки</summary><dl></dl></details>
+    <details id="report"><summary>Статистика выборки</summary><dl></dl><div id="chart"></div></details>
     <p id="empty" hidden>Ничего не найдено</p>
     ${records.map((r,i)=>({...r,i})).map(r=>`
       <article data-index="${r.i}"><div>${date(r.date)}　·　${n(r.km)} км<h3>${esc(r.issue)}</h3>

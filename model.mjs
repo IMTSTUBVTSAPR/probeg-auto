@@ -102,3 +102,12 @@ export function report(rows){
   totals.monthly=dates.length?Math.round((totals.labor+totals.parts)/(month(dates.at(-1))-month(dates[0])+1)):0
   return totals
 }
+
+export function periods(rows,width=7){
+  const groups=new Map()
+  for(const r of rows){
+    const key=r.date.slice(0,width)
+    groups.set(key,(groups.get(key)||0)+r.labor+r.cost)
+  }
+  return [...groups].sort(([a],[b])=>b.localeCompare(a))
+}
