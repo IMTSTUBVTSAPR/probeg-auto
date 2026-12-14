@@ -73,3 +73,9 @@ test("Текст из архива нельзя незаметно обреза�
   s.records[0].parts='фильтр\nмасло'
   assert.throws(()=>validate(s))
 })
+
+test("Пробельная причина не считается заполненной",()=>{
+  const s=demo()
+  s.records[0].issue='   '
+  assert.throws(()=>validate(s),/причину/)
+})

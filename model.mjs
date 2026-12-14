@@ -24,13 +24,13 @@ export function validate(state){
   check(num(c.year)&&c.year>=1886&&c.year<=new Date().getFullYear()+1,'Год выпуска от 1886 до '+(new Date().getFullYear()+1))
   const floor=[...records,...tasks].reduce((max,row)=>num(row?.km)?Math.max(max,row.km):max,0)
   check(num(c.km)&&c.km>=floor,'Пробег машины должен быть целым числом от '+floor+' до 9999999 км')
-  check(str(c.brand)&&str(c.model)&&num(c.year)&&c.year>=1886&&c.year<=new Date().getFullYear()+1&&num(c.km))
+  check(str(c.brand)&&str(c.model),'Укажите марку и модель машины')
   for(const t of tasks){
     check(t && typeof t==='object'&&!Array.isArray(t),'Повреждено напоминание')
     check(num(t.days)&&t.days<=36500,'Интервал ТО в днях должен быть от 0 до 36500')
     check(num(t.distance),'Интервал ТО в километрах должен быть целым от 0 до 9999999')
     check(str(t.name)&&num(t.km)&&t.km<=c.km&&dateOK(t.date)&&t.date<=today(),'Проверьте исходную дату и пробег ТО')
-    check(num(t.days)&&t.days<=36500&&num(t.distance)&&(t.days||t.distance),'Укажите хотя бы один интервал')
+    check(t.days||t.distance,'Укажите хотя бы один интервал')
   }
   for(const r of records){
     check(r && typeof r==='object'&&!Array.isArray(r),'Повреждена запись ремонта')
@@ -38,8 +38,8 @@ export function validate(state){
     check(num(r.cost),'Цена запчастей должна быть целым числом от 0 до 9999999 ₽')
     check(dateOK(r.date),'Несуществующая дата ремонта')
     check(r.date<=today(),'Ремонт не может быть в будущем')
-    check(dateOK(r.date)&&r.date<=today()&&num(r.km)&&r.km<=c.km,'Проверьте дату и пробег ремонта')
-    check(str(r.issue)&&str(r.work)&&clean(r.parts)&&num(r.labor)&&num(r.cost))
+    check(num(r.km),'Пробег ремонта должен быть целым от 0 до 9999999 км')
+    check(str(r.issue)&&str(r.work)&&clean(r.parts),'Проверьте причину, работы и запчасти (до 500 символов)')
   }
 }
 function dateOK(x){
