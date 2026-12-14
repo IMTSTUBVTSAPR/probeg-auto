@@ -20,6 +20,7 @@ export function validate(state){
   check(typeof sample==='boolean'&&Array.isArray(records)&&Array.isArray(tasks))
   check(c&&typeof c==='object'&&!Array.isArray(c),'Отсутствует карточка машины')
   check(Number.isSafeInteger(state.rev)&&state.rev>=0&&state.rev<Number.MAX_SAFE_INTEGER-1,'Некорректная версия журнала')
+  check(num(c.year)&&c.year>=1886&&c.year<=new Date().getFullYear()+1,'Год выпуска от 1886 до '+(new Date().getFullYear()+1))
   check(str(c.brand)&&str(c.model)&&num(c.year)&&c.year>=1886&&c.year<=new Date().getFullYear()+1&&num(c.km))
   for(const t of tasks){
     check(t && typeof t==='object'&&!Array.isArray(t),'Повреждено напоминание')

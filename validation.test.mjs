@@ -25,3 +25,9 @@ test("Отлавливать повреждённые элементы спис�
   s.tasks.push(null)
   assert.throws(()=>validate(s),/напоминание/)
 })
+
+test("Пояснять допустимые границы года выпуска с учётом модельного года",()=>{
+  const s=demo()
+  s.car.year=new Date().getFullYear()+2
+  assert.throws(()=>validate(s),/Год выпуска/)
+})
