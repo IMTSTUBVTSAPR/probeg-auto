@@ -19,3 +19,9 @@ test("Отклонять неполные строки архива ремонт
   s.records.push(null)
   assert.throws(()=>validate(s),/запись ремонта/)
 })
+
+test("Отлавливать повреждённые элементы списка ТО",()=>{
+  const s=demo()
+  s.tasks.push(null)
+  assert.throws(()=>validate(s),/напоминание/)
+})
