@@ -198,6 +198,11 @@ main.onclick=e=>{
     year.min='1886'
     year.max=String(new Date().getFullYear()+1)
   }
+  if(a==='car'){
+    const floor=[...source.tasks,...source.records].reduce((v,r)=>Math.max(v,r.km),0)
+    form.elements.namedItem('km').min=String(floor)
+    form.elements.namedItem('km').after('Минимум по записям: '+n(floor)+' км')
+  }
   dialog.dataset.origin=e.target.dataset.action
   dialog.showModal()
   const focus=form.querySelector('input')||$('#cancel')
