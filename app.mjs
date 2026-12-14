@@ -19,6 +19,12 @@ function task({t,i,days,km,date:d,rank},compact=false){
     <h3>${esc(t.name)}</h3>${left.join('<br>')}</div>
     ${compact?'<a href="#tasks">Все ТО ↓</a>':'<div>'+btn('task:'+i,'Изменить')+btn('done:'+i,'Выполнено')+btn('remove:'+i,'Удалить')+'</div>'}</article>`
 }
+let noticeTimer
+function notify(message){
+  $('#notice').textContent=message
+  clearTimeout(noticeTimer)
+  noticeTimer=setTimeout(()=>$('#notice').textContent='',3500)
+}
 function download(name,text,type){
   const url=URL.createObjectURL(new Blob([text],{type}))
   const link=document.createElement('a')
@@ -201,6 +207,7 @@ form.onsubmit=async e=>{
   try{state=await api(save())
     dialog.close()
     render()
+    notify('Изменения сохранены')
     const target=Array.from(main.querySelectorAll('button')).find(b=>b.dataset.action===previousAction)
     const fallback=previousAction.startsWith('erase')?'repair':'task'
     ;(target||main.querySelector('[data-action="'+fallback+'"]'))?.focus({preventScroll:true})}

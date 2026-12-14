@@ -85,3 +85,5 @@ input[hidden]{display:none}
 .skip{position:absolute;left:8px;top:-100px;background:white;padding:14px;z-index:5}.skip:focus{top:6px}
 
 :focus-visible{outline:3px solid #1855c6;outline-offset:3px;box-shadow:0 0 0 3px white}main:focus{outline:none;box-shadow:none}
+
+#notice:not(:empty){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#152831;color:white;border-radius:12px;padding:12px 18px;z-index:3;max-width:95vw}
