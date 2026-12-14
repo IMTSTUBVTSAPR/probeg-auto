@@ -7,3 +7,9 @@ test("Проверять структуру карточки до чтения �
   s.car=null
   assert.throws(()=>validate(s),/карточка/)
 })
+
+test("Защитить счётчик версий от переполнения и строковых значений",()=>{
+  const s=demo()
+  s.rev=Number.MAX_SAFE_INTEGER
+  assert.throws(()=>validate(s),/версия/)
+})

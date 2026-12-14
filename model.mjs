@@ -19,6 +19,7 @@ export function validate(state){
   const {car:c,records,tasks,sample}=state
   check(typeof sample==='boolean'&&Array.isArray(records)&&Array.isArray(tasks))
   check(c&&typeof c==='object'&&!Array.isArray(c),'Отсутствует карточка машины')
+  check(Number.isSafeInteger(state.rev)&&state.rev>=0&&state.rev<Number.MAX_SAFE_INTEGER-1,'Некорректная версия журнала')
   check(str(c.brand)&&str(c.model)&&num(c.year)&&c.year>=1886&&c.year<=new Date().getFullYear()+1&&num(c.km))
   for(const t of tasks){
     check(str(t.name)&&num(t.km)&&t.km<=c.km&&dateOK(t.date)&&t.date<=today(),'Проверьте исходную дату и пробег ТО')
