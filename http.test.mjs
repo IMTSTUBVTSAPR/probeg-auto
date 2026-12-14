@@ -29,3 +29,9 @@ test("Убедиться, что прямые запросы к файлам д�
     assert.equal((await request(path)).status,404)
   }
 })
+
+test("Разрешить параметры версии у статических файлов из белого списка",async()=>{
+  const res=await request('/style.css?v=2')
+  assert.match(res.headers.get('content-type'),/text\/css/)
+  assert.equal(res.status,200)
+})
