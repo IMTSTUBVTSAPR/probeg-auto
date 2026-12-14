@@ -38,6 +38,7 @@ function filterHistory(){
   const metrics=[
     ['Работы',rub(stats.labor)],['Запчасти',rub(stats.parts)]
     ,['Средний чек',rub(stats.mean)]
+    ,['Медиана',rub(stats.median)]
   ]
   $('#report dl').innerHTML=metrics.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')
   $('#report').hidden=!found

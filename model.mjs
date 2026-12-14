@@ -86,5 +86,8 @@ export function report(rows){
     totals.parts+=r.cost
   }
   totals.mean=rows.length?Math.round((totals.labor+totals.parts)/rows.length):0
+  const prices=rows.map(r=>r.cost+r.labor).sort((a,b)=>a-b)
+  const mid=Math.floor(prices.length/2)
+  totals.median=prices.length%2?prices[mid]:prices.length?(prices[mid-1]+prices[mid])/2:0
   return totals
 }

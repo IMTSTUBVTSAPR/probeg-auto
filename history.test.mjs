@@ -66,3 +66,8 @@ test("Показывать средний чек с учётом бесплат�
   assert.equal(history.report([row,other]).mean,200)
   assert.equal(history.report([]).mean,0)
 })
+
+test("Вычислять медианную стоимость без искажения крупными тратами",()=>{
+  assert.equal(history.report([row,other,{...row,cost:50000}]).median,400)
+  assert.equal(history.report([row,other]).median,200)
+})
