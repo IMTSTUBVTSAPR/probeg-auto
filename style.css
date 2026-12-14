@@ -91,3 +91,5 @@ input[hidden]{display:none}
 button:disabled{opacity:.55;cursor:not-allowed}form[aria-busy] button{cursor:progress}
 
 @media(pointer:coarse){button,select,input{min-height:44px}input,select{font-size:16px}nav a{display:flex;align-items:center;min-height:44px}}
+
+@media(forced-colors:active){button,section,small{border:1px solid CanvasText}svg{display:none}a{text-decoration:underline}meter{border:1px solid CanvasText}}
