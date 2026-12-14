@@ -42,3 +42,9 @@ test("Поддержать проверку размера страницы бе
   assert.ok(+res.headers.get('content-length')>0)
   assert.equal(await res.text(),'')
 })
+
+test("Сообщать разрешённые методы API при запросах на удаление",async()=>{
+  const res=await request('/api',{method:'DELETE'})
+  assert.equal(res.status,405)
+  assert.equal(res.headers.get('allow'),'GET, PUT')
+})

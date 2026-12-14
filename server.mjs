@@ -29,7 +29,11 @@ http.createServer(async(req,res)=>{
     }
     const read=()=>JSON.parse(fs.readFileSync(file,'utf8'))
     if(req.method=='GET') return send(200,read())
-    if(req.method!='PUT'||req.headers['content-type']!='application/json') return send(403,'Недопустимый запрос')
+    if(req.method!='PUT'){
+      res.setHeader('Allow','GET, PUT')
+      return send(405,'Метод не поддерживается')
+    }
+    if(req.headers['content-type']!='application/json')return send(415,'Ожидался JSON')
     let raw=''
     req.setEncoding('utf8')
     for await(const part of req){
