@@ -114,7 +114,7 @@ export function periods(rows,width=7){
 
 export function restore(raw,rev){
   let data
-  try{data=JSON.parse(raw)}catch{throw Error('Не удалось прочитать JSON')}
+  try{data=JSON.parse(raw.replace(/^\uFEFF/,''))}catch{throw Error('Не удалось прочитать JSON')}
   validate(data)
   return {...data,rev}
 }

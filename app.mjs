@@ -121,6 +121,8 @@ function render(){
     if(!file)return
     e.target.value=''
     try{
+      $('#fileError').textContent=''
+      if(file.size>12000000)throw Error('Файл превышает 12 МБ')
       const data=restore(await file.text(),state.rev)
       const description=[data.car.brand+' '+data.car.model+' · '+data.car.year,
         n(data.car.km)+' км','Ремонтов: '+data.records.length+', напоминаний: '+data.tasks.length,

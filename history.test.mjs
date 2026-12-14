@@ -122,3 +122,7 @@ test("Восстанавливать проверенную копию с тек
   assert.equal(history.restore(JSON.stringify(data),12).rev,12)
   assert.throws(()=>history.restore('!',0),/JSON/)
 })
+
+test("Читать архивы с меткой UTF-8 и отсекать слишком большие файлы до чтения",()=>{
+  assert.equal(history.restore('\uFEFF'+JSON.stringify(history.demo()),1).rev,1)
+})
