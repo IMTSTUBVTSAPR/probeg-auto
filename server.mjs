@@ -12,6 +12,7 @@ function save(state){
 if(!fs.existsSync(file)) save(demo())
 const pages={'/':['index.html','text/html'],'/app.mjs':['app.mjs','text/javascript'],'/model.mjs':['model.mjs','text/javascript'],'/style.css':['style.css','text/css']}
 http.createServer(async(req,res)=>{
+  res.setHeader('X-Content-Type-Options','nosniff')
   res.setHeader('Cache-Control','no-store')
   res.setHeader('Content-Security-Policy',"default-src 'self'; frame-ancestors 'none'; base-uri 'none'")
   function send(status,data){

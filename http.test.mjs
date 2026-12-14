@@ -68,3 +68,11 @@ test("Ограничить размер запроса ещё до накопл�
 test("Проверить ограничение длины журнала для многобайтного текста",async()=>{
   assert.equal((await put('я'.repeat(2000001))).status,413)
 })
+
+test("Зафиксировать MIME для браузерных модулей и JSON",async()=>{
+  for(const path of ['/model.mjs','/api']){
+    const res=await request(path)
+    assert.equal(res.headers.get('x-content-type-options'),'nosniff')
+    assert.match(res.headers.get('content-type'),/javascript|json/)
+  }
+})
