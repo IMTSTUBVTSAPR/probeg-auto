@@ -59,3 +59,8 @@ test("Возвращать понятную ошибку синтаксиса JS
   assert.equal(res.status,400)
   assert.equal(await res.json(),'Не удалось прочитать JSON')
 })
+
+test("Ограничить размер запроса ещё до накопления тела в памяти",async()=>{
+  const res=await put('x'.repeat(8000001))
+  assert.equal(res.status,413)
+})

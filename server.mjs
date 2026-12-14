@@ -34,6 +34,7 @@ http.createServer(async(req,res)=>{
       return send(405,'Метод не поддерживается')
     }
     if(!/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(req.headers['content-type']||''))return send(415,'Ожидался JSON')
+    if(+req.headers['content-length']>8000000)return send(413,'Запрос превышает 8 МБ')
     let raw=''
     req.setEncoding('utf8')
     for await(const part of req){
