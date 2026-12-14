@@ -188,6 +188,8 @@ main.onclick=e=>{
   }
   $('[role=alert]').textContent=''
   dialog.showModal()
+  const focus=form.querySelector('input')||$('#cancel')
+  focus.focus()
 }
 $('#cancel').onclick=()=>dialog.close()
 form.onsubmit=async e=>{
