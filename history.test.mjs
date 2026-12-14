@@ -90,3 +90,8 @@ test("Оценивать средний промежуток между дням
   assert.equal(history.report([row,{...row,date:'2024-03-01'}]).gap,1)
   assert.equal(history.report([row]).gap,null)
 })
+
+test("Показывать размах показаний одометра в выборке",()=>{
+  assert.equal(history.report([other,row]).span,700)
+  assert.equal(history.report([]).span,0)
+})
