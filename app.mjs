@@ -27,12 +27,13 @@ function filterHistory(){
   const entry=item=>({...state.records[item.dataset.index],i:+item.dataset.index})
   items.sort((a,b)=>order(entry(a),entry(b),filters.sort))
   $('#history').append(...items)
-  let found=0
+  const visible=[]
   for(const item of items){
     item.hidden=!matches(state.records[item.dataset.index],filters)
-    if(!item.hidden)found++
+    if(!item.hidden)visible.push(state.records[item.dataset.index])
   }
-  $('#found').textContent=invalid?'Начало диапазона больше конца':'Найдено: '+found+' из '+state.records.length
+  const found=visible.length
+  $('#found').textContent=invalid?'Начало диапазона больше конца':'Найдено: '+found+' из '+state.records.length+' · '+rub(expenses(visible)[2])
   $('#empty').hidden=!state.records.length||found>0
 }
 function render(){
