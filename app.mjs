@@ -1,6 +1,6 @@
 import {today,expenses,schedule,matches} from './model.mjs'
 const $=q=>document.querySelector(q)
-const main=$('main'), dialog=$('dialog'), form=$('form')
+const main=$('main'), dialog=$('dialog'), form=$('dialog form')
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const n=v=>v.toLocaleString('ru-RU')
 const rub=v=>n(v)+' ₽'
@@ -20,16 +20,16 @@ function task({t,i,days,km,date:d,rank},compact=false){
     ${compact?'<a href="#tasks">Все ТО ↓</a>':'<div>'+btn('task:'+i,'Изменить')+btn('done:'+i,'Выполнено')+btn('remove:'+i,'Удалить')+'</div>'}</article>`
 }
 function filterHistory(){
-  const q=$('#search').value.toLocaleLowerCase('ru').trim()
+  const filters=Object.fromEntries(new FormData($('#filters')))
   let found=0
   for(const item of document.querySelectorAll('#history article')){
-    item.hidden=!matches(state.records[item.dataset.index],{q})
+    item.hidden=!matches(state.records[item.dataset.index],filters)
     if(!item.hidden)found++
   }
-  $('#empty').hidden=!q||found>0
+  $('#empty').hidden=!state.records.length||found>0
 }
 function render(){
-  const query=$('#search')?.value||''
+  const previous=$('#filters')?new FormData($('#filters')):[]
   const {car:c,records,sample}=state
   const queue=schedule(state)
   main.innerHTML=`
@@ -51,7 +51,10 @@ function render(){
       <section><h2>Ближайшее ТО</h2>${queue.length?task(queue[0],true):btn('task','Создать напоминание')}</section></div>
     <div class="stats">${expenses(records).map((v,i)=>`<section><span>${['За месяц','За год','За всё время'][i]}</span><b>${rub(v)}</b></section>`).join('')}</div>
     <section id="history"><h2>История ремонта · ${records.length}</h2>
-    <input id="search" type="search" aria-label="Поиск по истории" placeholder="Поиск по работам, запчастям и датам">
+    <form id="filters"><input name="q" id="search" type="search" aria-label="Поиск по истории" placeholder="Поиск по работам, запчастям и датам">
+    <div class="filters"><label>С даты<input type="date" name="from"></label><label>По дату<input type="date" name="to"></label>
+    
+</div></form>
     <p id="empty" hidden>Ничего не найдено</p>
     ${records.map((r,i)=>({...r,i})).sort((a,b)=>b.date.localeCompare(a.date)||b.km-a.km||b.i-a.i).map(r=>`
       <article data-index="${r.i}"><div>${date(r.date)}　·　${n(r.km)} км<h3>${esc(r.issue)}</h3>
@@ -60,8 +63,9 @@ function render(){
     <section id="tasks"><div class="row"><h2>Обслуживание</h2>${btn('task','＋ Напоминание')}</div>
     Срок наступит по первому из двух условий. В скобках указан остаток.
     ${queue.map(x=>task(x)).join('')}</section>`
-  $('#search').value=query
-  $('#search').oninput=filterHistory
+  for(const [k,v] of previous)$('#filters').elements.namedItem(k).value=v
+  $('#filters').oninput=filterHistory
+  $('#filters').onsubmit=e=>e.preventDefault()
   filterHistory()
 }
 const number=(key,label)=>[key,label,'number']
@@ -80,8 +84,8 @@ main.onclick=e=>{
   const initial={date:today(),km:source.car.km,cost:0,labor:0,days:0,distance:0}
   const obj=a==='fresh'?{}:group==='car'?source.car:id===undefined?initial:{...source[key][id]}
   if(a==='done')Object.assign(obj,{date:today(),km:source.car.km})
-  $('form h2').textContent=({car:'Карточка машины',fresh:'Начать свой журнал',repair:'Запись о ремонте',task:'Напоминание',done:'Отметить ТО',remove:'Удалить напоминание?',erase:'Удалить запись о ремонте?'})[a]
-  $('form section').innerHTML=a==='erase'?esc(source.records[id].issue):a==='remove'?esc(source.tasks[id].name):
+  $('dialog h2').textContent=({car:'Карточка машины',fresh:'Начать свой журнал',repair:'Запись о ремонте',task:'Напоминание',done:'Отметить ТО',remove:'Удалить напоминание?',erase:'Удалить запись о ремонте?'})[a]
+  $('dialog section').innerHTML=a==='erase'?esc(source.records[id].issue):a==='remove'?esc(source.tasks[id].name):
     (group==='task'?'Укажите дату и пробег последнего ТО. Ноль отключает один из интервалов.':a==='fresh'?'После сохранения все демозаписи будут удалены.':'')+
     fields[group].map(([key,label,type='text'])=>`<label>${label}<input name="${key}" type="${type}" value="${esc(obj[key]??'')}" ${key==='parts'?'':'required'} ${type==='number'?'min="0" max="9999999"':type==='date'?'max="'+today()+'"':'maxlength="500"'}></label>`).join('')
   $('form .primary').textContent=['remove','erase'].includes(a)?'Удалить':'Сохранить'

@@ -17,3 +17,8 @@ test("Находить ремонт по нескольким словам в р
   assert.ok(history.matches(row,{q:'вентиль  колеса'}))
   assert.ok(!history.matches(row,{q:'шины бампер'}))
 })
+
+test("Отбирать ремонты по включительным границам дат",()=>{
+  assert.ok(history.matches(row,{from:row.date,to:row.date}))
+  assert.ok(!history.matches(other,{from:row.date}))
+})

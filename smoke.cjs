@@ -21,7 +21,7 @@ const assert=require('node:assert/strict')
  async function edit(action,fields){
    await p.click('[data-action="'+action+'"]')
    for(const [key,value] of Object.entries(fields))await p.fill('input[name="'+key+'"]',String(value))
-   await p.click('form .primary')
+   await p.click('dialog .primary')
    await p.waitForSelector('dialog',{state:'hidden'})
  }
  await edit('fresh',{brand:'Lada',model:'Vesta',km:1000,year:2021})

@@ -57,3 +57,7 @@ article div:last-child{text-align:left}
 }
 article[hidden]{display:none}
 #search{margin:12px 0}
+
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;align-items:end;margin-bottom:12px}
+.filters label{min-width:0;font-size:14px}
+select{font:inherit;width:100%;padding:9px;border-radius:12px;border:1px solid #ccd7d7;background:white}
