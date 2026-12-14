@@ -49,7 +49,7 @@ function filterHistory(){
     ,['В месяц за период',rub(stats.monthly)]
   ]
   $('#report dl').innerHTML=metrics.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')
-  const groups=periods(visible)
+  const groups=periods(visible,+$('#period').value)
   const max=Math.max(1,...groups.map(g=>g[1]))
   $('#chart').innerHTML=groups.map(([k,v])=>`<label class="bar">${k}<meter max="${max}" value="${v}"></meter>${rub(v)}</label>`).join('')
   $('#report').hidden=!found
@@ -95,7 +95,7 @@ function render(){
 <button type="reset">Сбросить фильтры</button>
 </div></form>
     <div id="found" role="status"></div>
-    <details id="report"><summary>Статистика выборки</summary><dl></dl><div id="chart"></div></details>
+    <details id="report"><summary>Статистика выборки</summary><dl></dl><label>Сгруппировать<select id="period"><option value="7">По месяцам</option><option value="4">По годам</option></select></label><div id="chart"></div></details>
     <p id="empty" hidden>Ничего не найдено</p>
     ${records.map((r,i)=>({...r,i})).map(r=>`
       <article data-index="${r.i}"><div>${date(r.date)}　·　${n(r.km)} км<h3>${esc(r.issue)}</h3>
@@ -105,6 +105,7 @@ function render(){
     Срок наступит по первому из двух условий. В скобках указан остаток.
     ${queue.map(x=>task(x)).join('')}</section>`
   for(const [k,v] of previous)$('#filters').elements.namedItem(k).value=v
+  $('#period').onchange=filterHistory
   $('#filters').oninput=filterHistory
   $('#filters').onreset=()=>queueMicrotask(filterHistory)
   $('#filters').onsubmit=e=>e.preventDefault()
