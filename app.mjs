@@ -44,7 +44,7 @@ function render(){
     ${records.map((r,i)=>({...r,i})).sort((a,b)=>b.date.localeCompare(a.date)||b.km-a.km||b.i-a.i).map(r=>`
       <article><div>${date(r.date)}　·　${n(r.km)} км<h3>${esc(r.issue)}</h3>
       Работы — ${esc(r.work)} · ${rub(r.labor)}<br>Запчасти — ${esc(r.parts||'нет')} · ${rub(r.cost)}</div>
-      <div><b>${rub(r.labor+r.cost)}</b>${btn('repair:'+r.i,'Изменить')}</div></article>`).join('')||'Записей пока нет'}</section>
+      <div><b>${rub(r.labor+r.cost)}</b>${btn('repair:'+r.i,'Изменить')+btn('erase:'+r.i,'Удалить')}</div></article>`).join('')||'Записей пока нет'}</section>
     <section id="tasks"><div class="row"><h2>Обслуживание</h2>${btn('task','＋ Напоминание')}</div>
     Срок наступит по первому из двух условий. В скобках указан остаток.
     ${queue.map(x=>task(x)).join('')}</section>`
@@ -59,24 +59,29 @@ const fields={
 main.onclick=e=>{
   if(!e.target.dataset.action)return
   const [a,id]=e.target.dataset.action.split(':')
-  const s=structuredClone(state), c=s.car
+  const source=structuredClone(state)
   const group=a==='fresh'?'car':a==='done'?'task':a
-  const list=group==='task'?s.tasks:s.records
-  const initial={date:today(),km:c.km,cost:0,labor:0,days:0,distance:0}
-  const obj=a==='fresh'?{}:group==='car'?c:id===undefined?initial:{...list[id]}
-  if(a==='done')Object.assign(obj,{date:today(),km:c.km})
-  $('form h2').textContent=({car:'Карточка машины',fresh:'Начать свой журнал',repair:'Запись о ремонте',task:'Напоминание',done:'Отметить ТО',remove:'Удалить напоминание?'})[a]
-  $('form section').innerHTML=a==='remove'?esc(s.tasks[id].name):
+  const key=group==='task'?'tasks':'records'
+  const initial={date:today(),km:source.car.km,cost:0,labor:0,days:0,distance:0}
+  const obj=a==='fresh'?{}:group==='car'?source.car:id===undefined?initial:{...source[key][id]}
+  if(a==='done')Object.assign(obj,{date:today(),km:source.car.km})
+  $('form h2').textContent=({car:'Карточка машины',fresh:'Начать свой журнал',repair:'Запись о ремонте',task:'Напоминание',done:'Отметить ТО',remove:'Удалить напоминание?',erase:'Удалить запись о ремонте?'})[a]
+  $('form section').innerHTML=a==='erase'?esc(source.records[id].issue):a==='remove'?esc(source.tasks[id].name):
     (group==='task'?'Укажите дату и пробег последнего ТО. Ноль отключает один из интервалов.':a==='fresh'?'После сохранения все демозаписи будут удалены.':'')+
     fields[group].map(([key,label,type='text'])=>`<label>${label}<input name="${key}" type="${type}" value="${esc(obj[key]??'')}" ${key==='parts'?'':'required'} ${type==='number'?'min="0" max="9999999"':type==='date'?'max="'+today()+'"':'maxlength="500"'}></label>`).join('')
-  $('form .primary').textContent=a==='remove'?'Удалить':'Сохранить'
+  $('form .primary').textContent=['remove','erase'].includes(a)?'Удалить':'Сохранить'
   save=()=>{
-    if(a==='remove'){if(s.tasks.length===state.tasks.length)s.tasks.splice(id,1)}
+    const s=structuredClone(source), c=s.car, list=s[key]
+    if(a==='erase'||a==='remove'){
+      const key=a==='erase'?'records':'tasks'
+      s[key]=state[key].filter((_,i)=>i!==Number(id))
+    }
     else{
       for(const field of form.querySelectorAll('input'))obj[field.name]=field.type==='number'?field.valueAsNumber:field.value.trim()
-      if(a==='fresh') Object.assign(s,{sample:false,car:obj,tasks:[],records:[]})
+      if(a==='car') s.car=obj
+      else if(a==='fresh') Object.assign(s,{sample:false,car:obj,tasks:[],records:[]})
       else if(group!=='car'){
-        if(id===undefined){if(!list.includes(obj))list.push(obj)}else list[id]=obj
+        list[id??list.length]=obj
         c.km=Math.max(c.km,obj.km)
       }
     }
@@ -96,3 +101,4 @@ form.onsubmit=async e=>{
 }
 try{state=await api();render()}catch(err){main.textContent=err.message}
 setInterval(()=>{if(!dialog.open&&state)render()},60000)
+
