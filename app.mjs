@@ -19,6 +19,14 @@ function task({t,i,days,km,date:d,rank},compact=false){
     <h3>${esc(t.name)}</h3>${left.join('<br>')}</div>
     ${compact?'<a href="#tasks">Все ТО ↓</a>':'<div>'+btn('task:'+i,'Изменить')+btn('done:'+i,'Выполнено')+btn('remove:'+i,'Удалить')+'</div>'}</article>`
 }
+function download(name,text,type){
+  const url=URL.createObjectURL(new Blob([text],{type}))
+  const link=document.createElement('a')
+  link.download=name
+  link.href=url
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
 function filterHistory(){
   const filters=Object.fromEntries(new FormData($('#filters')))
   const invalid=(filters.from&&filters.to&&filters.from>filters.to)||
@@ -77,6 +85,7 @@ function render(){
       <small>${c.year} ГОД</small><h2>${esc(c.brand)} ${esc(c.model)}</h2><b>${n(c.km)} км</b><br>${btn('car','Изменить карточку')}</section>
       <section><h2>Ближайшее ТО</h2>${queue.length?task(queue[0],true):btn('task','Создать напоминание')}</section></div>
     <div class="stats">${expenses(records).map((v,i)=>`<section><span>${['За месяц','За год','За всё время'][i]}</span><b>${rub(v)}</b></section>`).join('')}</div>
+    <div id="tools"><button id="backup">Скачать копию JSON</button></div>
     <section id="history"><h2>История ремонта · ${records.length}</h2>
     <form id="filters"><input name="q" id="search" type="search" aria-label="Поиск по истории" placeholder="Поиск по работам, запчастям и датам">
     <div class="filters"><label>С даты<input type="date" name="from"></label><label>По дату<input type="date" name="to"></label>
@@ -105,6 +114,7 @@ function render(){
     Срок наступит по первому из двух условий. В скобках указан остаток.
     ${queue.map(x=>task(x)).join('')}</section>`
   for(const [k,v] of previous)$('#filters').elements.namedItem(k).value=v
+  $('#backup').onclick=()=>download('journal-'+today()+'.json',JSON.stringify(state,null,2),'application/json')
   $('#period').onchange=filterHistory
   $('#filters').oninput=filterHistory
   $('#filters').onreset=()=>queueMicrotask(filterHistory)
