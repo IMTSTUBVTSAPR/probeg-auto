@@ -32,6 +32,8 @@ http.createServer(async(req,res)=>{
     }
     const read=()=>JSON.parse(fs.readFileSync(file,'utf8'))
     if(req.method=='GET') return send(200,read())
+    if(req.headers.origin&&req.headers.origin!=='http://'+req.headers.host)
+      return send(403,'Сохранение разрешено только из журнала')
     if(req.method!='PUT'){
       res.setHeader('Allow','GET, PUT')
       return send(405,'Метод не поддерживается')

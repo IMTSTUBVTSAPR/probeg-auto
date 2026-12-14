@@ -82,3 +82,8 @@ test("Ограничить передачу сведений о локально
   assert.equal(res.headers.get('cross-origin-resource-policy'),'same-origin')
   assert.equal(res.headers.get('referrer-policy'),'no-referrer')
 })
+
+test("Отклонять сохранение со стороннего источника",async()=>{
+  const res=await put(JSON.stringify(demo()),{Origin:'https://example.org'})
+  assert.equal(res.status,403)
+})
