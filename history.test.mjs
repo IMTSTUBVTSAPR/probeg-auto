@@ -37,3 +37,8 @@ test("Выделять бесплатные визиты и оплаченные
   assert.ok(history.matches(other,{paid:'no'}))
   assert.ok(!history.matches(row,{paid:'no'}))
 })
+
+test("Находить визиты с запчастями даже при нулевой цене",()=>{
+  assert.ok(history.matches({...row,cost:0},{parts:'yes'}))
+  assert.ok(history.matches(other,{parts:'no'}))
+})
