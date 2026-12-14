@@ -97,7 +97,7 @@ function render(){
     <div id="tools"><button id="print">Печать</button>
 <button id="plan">План ТО CSV</button>
 <button id="backup">Скачать копию JSON</button><button id="restore">Загрузить копию</button><input id="file" type="file" accept=".json" hidden><span id="fileError" role="alert"></span></div>
-    <section id="history"><h2>История ремонта · ${records.length}</h2>
+    <section id="history" tabindex="-1"><h2>История ремонта · ${records.length}</h2>
     <form id="filters"><input name="q" id="search" type="search" aria-label="Поиск по истории" placeholder="Поиск по работам, запчастям и датам">
     <div class="filters"><label>С даты<input type="date" name="from"></label><label>По дату<input type="date" name="to"></label>
     
@@ -123,7 +123,7 @@ function render(){
       <article data-index="${r.i}"><div>${date(r.date)}　·　${n(r.km)} км<h3>${esc(r.issue)}</h3>
       Работы — ${esc(r.work)} · ${rub(r.labor)}<br>Запчасти — ${esc(r.parts||'нет')} · ${rub(r.cost)}</div>
       <div><b>${rub(r.labor+r.cost)}</b>${btn('repair:'+r.i,'Изменить','',r.issue+' '+date(r.date))+btn('erase:'+r.i,'Удалить','',r.issue+' '+date(r.date))}</div></article>`).join('')||'Записей пока нет'}</section>
-    <section id="tasks"><div class="row"><h2>Обслуживание</h2>${btn('task','＋ Напоминание')}</div>
+    <section id="tasks" tabindex="-1"><div class="row"><h2>Обслуживание</h2>${btn('task','＋ Напоминание')}</div>
     Срок наступит по первому из двух условий. В скобках указан остаток.
     ${queue.map(x=>task(x)).join('')}</section>`
   for(const [k,v] of previous)$('#filters').elements.namedItem(k).value=v
