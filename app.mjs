@@ -203,11 +203,14 @@ main.onclick=e=>{
       s[key]=state[key].filter((_,i)=>i!==Number(id))
     }
     else{
-      for(const field of form.querySelectorAll('input'))obj[field.name]=field.type==='number'?field.valueAsNumber:field.value.trim()
+      for(const field of form.querySelectorAll('input[name]'))obj[field.name]=field.type==='number'?field.valueAsNumber:field.value.trim()
       if(a==='car') s.car=obj
       else if(a==='fresh') Object.assign(s,{sample:false,car:obj,tasks:[],records:[]})
       else if(group!=='car'){
         list[a==='repeat'?list.length:id??list.length]=obj
+        if(a==='done'&&$('#logDone').checked){
+          s.records.push({date:obj.date,km:obj.km,issue:'Плановое ТО',work:obj.name,parts:'',cost:0,labor:0})
+        }
         c.km=Math.max(c.km,obj.km)
       }
     }
@@ -259,6 +262,11 @@ main.onclick=e=>{
     const update=()=>days.setCustomValidity(days.valueAsNumber||km.valueAsNumber?'':'Задайте интервал в днях или километрах')
     days.oninput=km.oninput=update
     update()
+  }
+  if(a==='done'){
+    const label=document.createElement('label')
+    label.innerHTML='<input type="checkbox" id="logDone"> Записать выполненное ТО в историю'
+    $('dialog section').append(label)
   }
   if(group==='repair'){
     const output=document.createElement('output')
