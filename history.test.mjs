@@ -8,3 +8,7 @@ test("Искать по данным ремонта без совпадений 
   assert.ok(!history.matches(row,{q:'Изменить'}))
   assert.ok(history.matches(row,{q:'29.02.2024'}))
 })
+
+test("Считать Е и Ё равнозначными в поиске",()=>{
+  assert.ok(history.matches(row,{q:'КОЛЕСА'}))
+})
