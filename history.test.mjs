@@ -71,3 +71,8 @@ test("Вычислять медианную стоимость без искаж
   assert.equal(history.report([row,other,{...row,cost:50000}]).median,400)
   assert.equal(history.report([row,other]).median,200)
 })
+
+test("Связать максимальные расходы с датой визита",()=>{
+  assert.equal(history.report([other,row]).peak,row)
+  assert.equal(history.report([]).peak,null)
+})
