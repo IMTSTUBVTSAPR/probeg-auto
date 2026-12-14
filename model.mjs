@@ -26,6 +26,7 @@ export function validate(state){
   check(str(c.brand)&&str(c.model)&&num(c.year)&&c.year>=1886&&c.year<=new Date().getFullYear()+1&&num(c.km))
   for(const t of tasks){
     check(t && typeof t==='object'&&!Array.isArray(t),'Повреждено напоминание')
+    check(num(t.days)&&t.days<=36500,'Интервал ТО в днях должен быть от 0 до 36500')
     check(str(t.name)&&num(t.km)&&t.km<=c.km&&dateOK(t.date)&&t.date<=today(),'Проверьте исходную дату и пробег ТО')
     check(num(t.days)&&t.days<=36500&&num(t.distance)&&(t.days||t.distance),'Укажите хотя бы один интервал')
   }
