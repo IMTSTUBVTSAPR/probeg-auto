@@ -27,6 +27,7 @@ export function validate(state){
   for(const t of tasks){
     check(t && typeof t==='object'&&!Array.isArray(t),'Повреждено напоминание')
     check(num(t.days)&&t.days<=36500,'Интервал ТО в днях должен быть от 0 до 36500')
+    check(num(t.distance),'Интервал ТО в километрах должен быть целым от 0 до 9999999')
     check(str(t.name)&&num(t.km)&&t.km<=c.km&&dateOK(t.date)&&t.date<=today(),'Проверьте исходную дату и пробег ТО')
     check(num(t.days)&&t.days<=36500&&num(t.distance)&&(t.days||t.distance),'Укажите хотя бы один интервал')
   }

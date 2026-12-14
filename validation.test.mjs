@@ -61,3 +61,9 @@ test("Проверять календарный интервал ТО незав
   s.tasks[0].days=36501
   assert.throws(()=>validate(s),/в днях/)
 })
+
+test("Различать неверный шаг по пробегу и отсутствие интервалов",()=>{
+  const s=demo()
+  s.tasks[0].distance=-1
+  assert.throws(()=>validate(s),/в километрах/)
+})
