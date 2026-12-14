@@ -203,6 +203,14 @@ main.onclick=e=>{
     form.elements.namedItem('km').min=String(floor)
     form.elements.namedItem('km').after('Минимум по записям: '+n(floor)+' км')
   }
+  if(group==='task'){
+    const days=form.elements.namedItem('days')
+    const km=form.elements.namedItem('distance')
+    days.max='36500'
+    const update=()=>days.setCustomValidity(days.valueAsNumber||km.valueAsNumber?'':'Задайте интервал в днях или километрах')
+    days.oninput=km.oninput=update
+    update()
+  }
   dialog.dataset.origin=e.target.dataset.action
   dialog.showModal()
   const focus=form.querySelector('input')||$('#cancel')
