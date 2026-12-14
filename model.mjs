@@ -90,5 +90,6 @@ export function report(rows){
   const mid=Math.floor(prices.length/2)
   totals.median=prices.length%2?prices[mid]:prices.length?(prices[mid-1]+prices[mid])/2:0
   totals.peak=rows.reduce((best,r)=>!best||best.labor+best.cost<r.labor+r.cost?r:best,null)
+  totals.share=Math.round(100*totals.parts/(totals.labor+totals.parts||1))
   return totals
 }

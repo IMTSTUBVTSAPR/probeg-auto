@@ -76,3 +76,8 @@ test("Связать максимальные расходы с датой ви�
   assert.equal(history.report([other,row]).peak,row)
   assert.equal(history.report([]).peak,null)
 })
+
+test("Оценивать долю деталей в бюджете ремонта",()=>{
+  assert.equal(history.report([row]).share,30)
+  assert.equal(history.report([other]).share,0)
+})
