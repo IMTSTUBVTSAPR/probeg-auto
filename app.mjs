@@ -125,7 +125,7 @@ function render(){
       <div><b>${rub(r.labor+r.cost)}</b>${btn('repair:'+r.i,'Изменить','',r.issue+' '+date(r.date))+btn('erase:'+r.i,'Удалить','',r.issue+' '+date(r.date))}</div></article>`).join('')||'Записей пока нет'}</section>
     <section id="tasks" tabindex="-1"><div class="row"><h2>Обслуживание</h2>${btn('task','＋ Напоминание')}</div>
     Срок наступит по первому из двух условий. В скобках указан остаток.
-    ${queue.map(x=>task(x)).join('')}</section>`
+    ${queue.map(x=>task(x)).join('')||'<p>Напоминаний пока нет. Добавьте первое ТО, чтобы увидеть его срок.</p>'}</section>`
   for(const [k,v] of previous)$('#filters').elements.namedItem(k).value=v
   $('#print').onclick=()=>window.print()
   $('#plan').onclick=()=>download('plan-'+today()+'.csv',tasksCsv(state),'text/csv;charset=utf-8')
