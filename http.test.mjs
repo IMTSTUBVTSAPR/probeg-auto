@@ -108,3 +108,10 @@ test("Хранить предыдущую версию журнала перед
   assert.ok(res.ok)
   assert.deepEqual(JSON.parse(fs.readFileSync(dir+'/journal.json.bak')),state)
 })
+
+test("Исключить потерю резервной копии при отклонении неверных данных",async()=>{
+  const snapshot=()=>['journal.json','journal.json.bak'].map(name=>fs.readFileSync(dir+'/'+name,'utf8'))
+  const prev=snapshot()
+  assert.equal((await put('null')).status,400)
+  assert.deepEqual(snapshot(),prev)
+})
