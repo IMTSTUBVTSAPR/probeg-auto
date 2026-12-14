@@ -19,7 +19,7 @@ function task({t,i,days,km,date:d,rank},compact=false){
   const left=[t.days&&date(d)+' ('+remaining(days,'дн.')+')',t.distance&&n(t.km+t.distance)+' км ('+remaining(km,'км')+')'].filter(Boolean)
   const steps=[t.days&&n(t.days)+' дн.',t.distance&&n(t.distance)+' км'].filter(Boolean)
   return `<article><div><small class="${rank<=0?'red':''}">${rank<=0?'Пора пройти ТО':rank<=0.15?'Скоро':'По плану'}</small>
-    <h3>${esc(t.name)}</h3>${compact?'':'<p>Последнее ТО: '+date(t.date)+' · '+n(t.km)+' км<br>Интервал: '+steps.join(' или ')+'</p>'}${left.join('<br>')}</div>
+    <h3>${esc(t.name)}</h3>${compact?'':'<p>Последнее ТО: '+date(t.date)+' · '+n(t.km)+' км<br>Интервал: '+steps.join(' или ')+'</p>'}${left.join('<br>')}<progress aria-label="Пройденная доля интервала" max="100" value="${Math.round(100*(1-Math.max(0,rank)))}"></progress></div>
     ${compact?'<a href="#tasks">Все ТО ↓</a>':'<div>'+btn('task:'+i,'Изменить','',t.name)+btn('done:'+i,'Выполнено','',t.name)+btn('remove:'+i,'Удалить','',t.name)+'</div>'}</article>`
 }
 let noticeTimer
