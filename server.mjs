@@ -33,7 +33,7 @@ http.createServer(async(req,res)=>{
       res.setHeader('Allow','GET, PUT')
       return send(405,'Метод не поддерживается')
     }
-    if(req.headers['content-type']!='application/json')return send(415,'Ожидался JSON')
+    if(!/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(req.headers['content-type']||''))return send(415,'Ожидался JSON')
     let raw=''
     req.setEncoding('utf8')
     for await(const part of req){

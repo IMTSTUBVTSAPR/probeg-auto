@@ -48,3 +48,8 @@ test("Сообщать разрешённые методы API при запро
   assert.equal(res.status,405)
   assert.equal(res.headers.get('allow'),'GET, PUT')
 })
+
+test("Принимать явный UTF-8 в JSON и отклонять текстовые формы",async()=>{
+  assert.equal((await put('{}',{'Content-Type':'text/plain'})).status,415)
+  assert.equal((await put('{}',{'Content-Type':'application/json; charset=UTF-8'})).status,400)
+})
