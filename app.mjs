@@ -1,4 +1,4 @@
-import {today,expenses,schedule,matches,order,report,periods,restore,repairsCsv,tasksCsv,csv} from './model.mjs'
+import {validate,today,expenses,schedule,matches,order,report,periods,restore,repairsCsv,tasksCsv,csv} from './model.mjs'
 const $=q=>document.querySelector(q)
 const main=$('main'), dialog=$('dialog'), form=$('dialog form')
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -208,7 +208,10 @@ form.onsubmit=async e=>{
   $('#cancel').disabled=true
   form.setAttribute('aria-busy','true')
   dialog.oncancel=event=>event.preventDefault()
-  try{state=await api(save())
+  try{
+    const next=save()
+    validate(next)
+    state=await api(next)
     dialog.close()
     render()
     notify('Изменения сохранены')
