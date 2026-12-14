@@ -85,5 +85,6 @@ export function report(rows){
     totals.labor+=r.labor
     totals.parts+=r.cost
   }
+  totals.mean=rows.length?Math.round((totals.labor+totals.parts)/rows.length):0
   return totals
 }

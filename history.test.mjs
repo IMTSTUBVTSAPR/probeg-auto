@@ -61,3 +61,8 @@ test("Разделить расходы выборки на работу и де
   assert.equal(s.parts,120)
   assert.equal(s.labor,280)
 })
+
+test("Показывать средний чек с учётом бесплатных визитов",()=>{
+  assert.equal(history.report([row,other]).mean,200)
+  assert.equal(history.report([]).mean,0)
+})
