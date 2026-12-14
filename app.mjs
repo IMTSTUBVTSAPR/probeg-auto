@@ -187,6 +187,7 @@ main.onclick=e=>{
     return s
   }
   $('[role=alert]').textContent=''
+  dialog.dataset.origin=e.target.dataset.action
   dialog.showModal()
   const focus=form.querySelector('input')||$('#cancel')
   focus.focus()
@@ -194,9 +195,15 @@ main.onclick=e=>{
 $('#cancel').onclick=()=>dialog.close()
 form.onsubmit=async e=>{
   e.preventDefault()
+  const previousAction=dialog.dataset.origin
   const submit=$('form .primary')
   submit.disabled=true
-  try{state=await api(save());dialog.close();render()}
+  try{state=await api(save())
+    dialog.close()
+    render()
+    const target=Array.from(main.querySelectorAll('button')).find(b=>b.dataset.action===previousAction)
+    const fallback=previousAction.startsWith('erase')?'repair':'task'
+    ;(target||main.querySelector('[data-action="'+fallback+'"]'))?.focus({preventScroll:true})}
   catch(err){$('[role=alert]').textContent=err.message}
   finally{submit.disabled=false}
 }
