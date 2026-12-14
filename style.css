@@ -89,3 +89,5 @@ input[hidden]{display:none}
 #notice:not(:empty){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#152831;color:white;border-radius:12px;padding:12px 18px;z-index:3;max-width:95vw}
 
 button:disabled{opacity:.55;cursor:not-allowed}form[aria-busy] button{cursor:progress}
+
+@media(pointer:coarse){button,select,input{min-height:44px}input,select{font-size:16px}nav a{display:flex;align-items:center;min-height:44px}}
