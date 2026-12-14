@@ -14,7 +14,9 @@ async function api(data){
   return result
 }
 function task({t,i,days,km,date:d,rank},compact=false){
-  const left=[t.days&&date(d)+' ('+n(days)+' дн.)',t.distance&&n(t.km+t.distance)+' км ('+n(km)+' км)'].filter(Boolean)
+  const remaining=(amount,unit)=>amount===0?'срок наступил':
+    (amount<0?'просрочено на ':'осталось ')+n(Math.abs(amount))+' '+unit
+  const left=[t.days&&date(d)+' ('+remaining(days,'дн.')+')',t.distance&&n(t.km+t.distance)+' км ('+remaining(km,'км')+')'].filter(Boolean)
   const steps=[t.days&&n(t.days)+' дн.',t.distance&&n(t.distance)+' км'].filter(Boolean)
   return `<article><div><small class="${rank<=0?'red':''}">${rank<=0?'Пора пройти ТО':rank<=0.15?'Скоро':'По плану'}</small>
     <h3>${esc(t.name)}</h3>${compact?'':'<p>Последнее ТО: '+date(t.date)+' · '+n(t.km)+' км<br>Интервал: '+steps.join(' или ')+'</p>'}${left.join('<br>')}</div>
