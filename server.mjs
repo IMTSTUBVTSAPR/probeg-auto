@@ -22,9 +22,9 @@ http.createServer(async(req,res)=>{
     const path=req.url.split('?')[0]
     if(path!='/api'){
       const page=Object.hasOwn(pages,path)?pages[path]:null
-      if(!page || req.method!='GET') return send(404,'Нет страницы')
+      if(!page || !['GET','HEAD'].includes(req.method)) return send(404,'Нет страницы')
       const body=fs.readFileSync(page[0])
-      res.writeHead(200,{'Content-Type':page[1]+'; charset=utf-8'})
+      res.writeHead(200,{'Content-Length':body.length,'Content-Type':page[1]+'; charset=utf-8'})
       return res.end(body)
     }
     const read=()=>JSON.parse(fs.readFileSync(file,'utf8'))

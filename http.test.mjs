@@ -35,3 +35,10 @@ test("Разрешить параметры версии у статически
   assert.match(res.headers.get('content-type'),/text\/css/)
   assert.equal(res.status,200)
 })
+
+test("Поддержать проверку размера страницы без загрузки тела",async()=>{
+  const res=await request('/',{method:'HEAD'})
+  assert.equal(res.status,200)
+  assert.ok(+res.headers.get('content-length')>0)
+  assert.equal(await res.text(),'')
+})
