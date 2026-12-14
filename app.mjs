@@ -62,6 +62,7 @@ function render(){
     
 <label>Запчасти<select name="parts"><option value="">Все визиты</option><option value="yes">С деталями</option><option value="no">Без деталей</option></select></label>
     
+<button type="reset">Сбросить фильтры</button>
 </div></form>
     <p id="empty" hidden>Ничего не найдено</p>
     ${records.map((r,i)=>({...r,i})).sort((a,b)=>b.date.localeCompare(a.date)||b.km-a.km||b.i-a.i).map(r=>`
@@ -73,6 +74,7 @@ function render(){
     ${queue.map(x=>task(x)).join('')}</section>`
   for(const [k,v] of previous)$('#filters').elements.namedItem(k).value=v
   $('#filters').oninput=filterHistory
+  $('#filters').onreset=()=>queueMicrotask(filterHistory)
   $('#filters').onsubmit=e=>e.preventDefault()
   filterHistory()
 }
