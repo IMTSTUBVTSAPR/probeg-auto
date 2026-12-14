@@ -63,6 +63,7 @@ export function matches(r,f={}){
   if((f.from&&r.date<f.from)||(f.to&&r.date>f.to))return false
   if((f.low&&r.km<+f.low)||(f.high&&r.km>+f.high))return false
   if((f.min&&r.cost+r.labor<+f.min)||(f.max&&r.cost+r.labor>+f.max))return false
+  if(f.paid&&(f.paid==='yes')!==Boolean(r.cost+r.labor))return false
   const text=[r.issue,r.work,r.parts,r.date,r.date.split('-').reverse().join('.'),r.km].join(' ').toLowerCase()
   const normalize=s=>s.toLowerCase().replaceAll('ё','е')
   const haystack=normalize(text)

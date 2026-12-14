@@ -58,6 +58,8 @@ function render(){
     
 <label>От, ₽<input type="number" min="0" name="min"></label><label>До, ₽<input type="number" min="0" name="max"></label>
     
+<label>Оплата<select name="paid"><option value="">Любая</option><option value="yes">С расходами</option><option value="no">Без затрат</option></select></label>
+    
 </div></form>
     <p id="empty" hidden>Ничего не найдено</p>
     ${records.map((r,i)=>({...r,i})).sort((a,b)=>b.date.localeCompare(a.date)||b.km-a.km||b.i-a.i).map(r=>`

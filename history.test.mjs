@@ -32,3 +32,8 @@ test("Задавать диапазон общей стоимости визит
   assert.ok(history.matches(row,{min:'400'}))
   assert.ok(!history.matches(row,{max:'399'}))
 })
+
+test("Выделять бесплатные визиты и оплаченные ремонты",()=>{
+  assert.ok(history.matches(other,{paid:'no'}))
+  assert.ok(!history.matches(row,{paid:'no'}))
+})
