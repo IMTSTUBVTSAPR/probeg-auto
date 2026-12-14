@@ -1,4 +1,4 @@
-import {today,expenses,schedule,matches,order,report,periods,restore,repairsCsv} from './model.mjs'
+import {today,expenses,schedule,matches,order,report,periods,restore,repairsCsv,tasksCsv} from './model.mjs'
 const $=q=>document.querySelector(q)
 const main=$('main'), dialog=$('dialog'), form=$('dialog form')
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -87,7 +87,8 @@ function render(){
       <small>${c.year} ГОД</small><h2>${esc(c.brand)} ${esc(c.model)}</h2><b>${n(c.km)} км</b><br>${btn('car','Изменить карточку')}</section>
       <section><h2>Ближайшее ТО</h2>${queue.length?task(queue[0],true):btn('task','Создать напоминание')}</section></div>
     <div class="stats">${expenses(records).map((v,i)=>`<section><span>${['За месяц','За год','За всё время'][i]}</span><b>${rub(v)}</b></section>`).join('')}</div>
-    <div id="tools"><button id="backup">Скачать копию JSON</button><button id="restore">Загрузить копию</button><input id="file" type="file" accept=".json" hidden><span id="fileError" role="alert"></span></div>
+    <div id="tools"><button id="plan">План ТО CSV</button>
+<button id="backup">Скачать копию JSON</button><button id="restore">Загрузить копию</button><input id="file" type="file" accept=".json" hidden><span id="fileError" role="alert"></span></div>
     <section id="history"><h2>История ремонта · ${records.length}</h2>
     <form id="filters"><input name="q" id="search" type="search" aria-label="Поиск по истории" placeholder="Поиск по работам, запчастям и датам">
     <div class="filters"><label>С даты<input type="date" name="from"></label><label>По дату<input type="date" name="to"></label>
@@ -117,6 +118,7 @@ function render(){
     Срок наступит по первому из двух условий. В скобках указан остаток.
     ${queue.map(x=>task(x)).join('')}</section>`
   for(const [k,v] of previous)$('#filters').elements.namedItem(k).value=v
+  $('#plan').onclick=()=>download('plan-'+today()+'.csv',tasksCsv(state),'text/csv;charset=utf-8')
   $('#backup').onclick=()=>download('journal-'+today()+'.json',JSON.stringify(state,null,2),'application/json')
   $('#restore').onclick=()=>$('#file').click()
   $('#file').onchange=async e=>{

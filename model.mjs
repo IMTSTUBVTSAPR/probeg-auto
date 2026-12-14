@@ -131,3 +131,8 @@ export function repairsCsv(rows){
   return csv([['Дата','Пробег, км','Причина','Работы','Цена работ','Запчасти','Цена деталей','Итого'],
     ...rows.map(r=>[r.date,r.km,r.issue,r.work,r.labor,r.parts,r.cost,r.cost+r.labor])])
 }
+
+export function tasksCsv(state){
+  return csv([['ТО','База','Пробег','Дней','Километров','Срок','Целевой пробег'],
+    ...schedule(state).map(({t,date})=>[t.name,t.date,t.km,t.days,t.distance,t.days?date:'',t.distance?t.km+t.distance:''])])
+}

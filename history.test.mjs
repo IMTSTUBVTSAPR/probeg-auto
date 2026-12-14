@@ -133,3 +133,9 @@ test("Экспортировать видимые ремонты в CSV с эк�
   assert.ok(text.includes('А;""Б""'))
   assert.ok(text.endsWith('"400"'))
 })
+
+test("Экспортировать график ТО с пустыми отключёнными сроками",()=>{
+  const state=history.demo()
+  state.tasks[0].distance=0
+  assert.ok(history.tasksCsv(state).split('\r\n').some(line=>line.endsWith(';""')))
+})
