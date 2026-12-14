@@ -14,8 +14,11 @@ function check(ok,msg='Проверьте заполнение полей'){
 }
 const str=x=>typeof x==='string' && x.trim() && x.length<=500
 const num=x=>Number.isInteger(x)&&x>=0&&x<=9999999
-export function validate({car:c,records,tasks,sample}){
+export function validate(state){
+  check(state && typeof state==='object' && !Array.isArray(state),'Ожидался объект журнала')
+  const {car:c,records,tasks,sample}=state
   check(typeof sample==='boolean'&&Array.isArray(records)&&Array.isArray(tasks))
+  check(c&&typeof c==='object'&&!Array.isArray(c),'Отсутствует карточка машины')
   check(str(c.brand)&&str(c.model)&&num(c.year)&&c.year>=1886&&c.year<=new Date().getFullYear()+1&&num(c.km))
   for(const t of tasks){
     check(str(t.name)&&num(t.km)&&t.km<=c.km&&dateOK(t.date)&&t.date<=today(),'Проверьте исходную дату и пробег ТО')
