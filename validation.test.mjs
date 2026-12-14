@@ -13,3 +13,9 @@ test("Защитить счётчик версий от переполнения
   s.rev=Number.MAX_SAFE_INTEGER
   assert.throws(()=>validate(s),/версия/)
 })
+
+test("Отклонять неполные строки архива ремонта",()=>{
+  const s=demo()
+  s.records.push(null)
+  assert.throws(()=>validate(s),/запись ремонта/)
+})

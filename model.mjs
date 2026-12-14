@@ -26,6 +26,7 @@ export function validate(state){
     check(num(t.days)&&t.days<=36500&&num(t.distance)&&(t.days||t.distance),'Укажите хотя бы один интервал')
   }
   for(const r of records){
+    check(r && typeof r==='object'&&!Array.isArray(r),'Повреждена запись ремонта')
     check(dateOK(r.date)&&r.date<=today()&&num(r.km)&&r.km<=c.km,'Проверьте дату и пробег ремонта')
     check(str(r.issue)&&str(r.work)&&typeof r.parts==='string'&&r.parts.length<=500&&num(r.labor)&&num(r.cost))
   }
