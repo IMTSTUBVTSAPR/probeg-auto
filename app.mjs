@@ -122,7 +122,7 @@ function render(){
     ${records.map((r,i)=>({...r,i})).map(r=>`
       <article data-index="${r.i}"><div>${date(r.date)}　·　${n(r.km)} км<h3>${esc(r.issue)}</h3>
       Работы — ${esc(r.work)} · ${rub(r.labor)}<br>Запчасти — ${esc(r.parts||'нет')} · ${rub(r.cost)}</div>
-      <div><b>${rub(r.labor+r.cost)}</b>${btn('repair:'+r.i,'Изменить','',r.issue+' '+date(r.date))+btn('erase:'+r.i,'Удалить','',r.issue+' '+date(r.date))}</div></article>`).join('')||'<p>Добавьте первый ремонт, чтобы начать учитывать расходы.</p>'+btn('repair','Записать ремонт')}</section>
+      <div><b>${rub(r.labor+r.cost)}</b>${btn('repair:'+r.i,'Изменить','',r.issue+' '+date(r.date))+btn('repeat:'+r.i,'Повторить','',r.issue)+btn('erase:'+r.i,'Удалить','',r.issue+' '+date(r.date))}</div></article>`).join('')||'<p>Добавьте первый ремонт, чтобы начать учитывать расходы.</p>'+btn('repair','Записать ремонт')}</section>
     <section id="tasks" tabindex="-1"><div class="row"><h2>Обслуживание</h2>${btn('task','＋ Напоминание')}</div>
     Срок наступит по первому из двух условий. В скобках указан остаток.
     ${queue.map(x=>task(x)).join('')||'<p>Напоминаний пока нет. Добавьте первое ТО, чтобы увидеть его срок.</p>'}</section>`
@@ -165,12 +165,13 @@ main.onclick=e=>{
   if(!e.target.dataset.action)return
   const [a,id]=e.target.dataset.action.split(':')
   const source=structuredClone(state)
-  const group=a==='fresh'?'car':a==='done'?'task':a
+  const group=a==='fresh'?'car':a==='done'?'task':a==='repeat'?'repair':a
   const key=group==='task'?'tasks':'records'
   const initial={date:today(),km:source.car.km,cost:0,labor:0,days:0,distance:0}
   const obj=a==='fresh'?{}:group==='car'?source.car:id===undefined?initial:{...source[key][id]}
+  if(a==='repeat')Object.assign(obj,{date:today(),km:source.car.km})
   if(a==='done')Object.assign(obj,{date:today(),km:source.car.km})
-  $('dialog h2').textContent=({car:'Карточка машины',fresh:'Начать свой журнал',repair:'Запись о ремонте',task:'Напоминание',done:'Отметить ТО',remove:'Удалить напоминание?',erase:'Удалить запись о ремонте?'})[a]
+  $('dialog h2').textContent=({car:'Карточка машины',fresh:'Начать свой журнал',repeat:'Повторить ремонт',repair:'Запись о ремонте',task:'Напоминание',done:'Отметить ТО',remove:'Удалить напоминание?',erase:'Удалить запись о ремонте?'})[a]
   $('dialog section').innerHTML=a==='erase'?esc(source.records[id].issue)+' · '+date(source.records[id].date)+' · '+rub(source.records[id].labor+source.records[id].cost)+'<p>Запись исчезнет из истории и расчёта расходов. Показание одометра сохранится.</p>':a==='remove'?esc(source.tasks[id].name)+'<p>Будущие сроки для этого ТО больше не появятся. История ремонтов останется.</p>':
     (group==='task'?'Укажите дату и пробег последнего ТО. Ноль отключает один из интервалов.':a==='fresh'?'После сохранения все демозаписи будут удалены.':'')+
     fields[group].map(([key,label,type='text'])=>`<label>${label}<input name="${key}" type="${type}" value="${esc(obj[key]??'')}" ${key==='parts'?'':'required'} ${type==='number'?'min="0" max="9999999"':type==='date'?'max="'+today()+'"':'maxlength="500"'}></label>`).join('')
@@ -188,7 +189,7 @@ main.onclick=e=>{
       if(a==='car') s.car=obj
       else if(a==='fresh') Object.assign(s,{sample:false,car:obj,tasks:[],records:[]})
       else if(group!=='car'){
-        list[id??list.length]=obj
+        list[a==='repeat'?list.length:id??list.length]=obj
         c.km=Math.max(c.km,obj.km)
       }
     }
