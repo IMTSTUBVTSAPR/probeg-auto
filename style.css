@@ -71,3 +71,13 @@ dd{margin:0;color:#152831;font-weight:bold}
 #tools{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
 
 input[hidden]{display:none}
+
+@media print{
+  header,svg,button,#filters,#report select,#report button,#tools{display:none!important}
+  body,.car,.stats section{background:white;color:black}
+  .car h2,.car b,.car small{color:black;max-width:none}
+  section{border:0;padding:6px;margin:0}
+  main{padding:0;width:100%}
+  article,.grid,.stats{break-inside:avoid}
+  h2{break-after:avoid}
+}
