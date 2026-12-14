@@ -1,0 +1,10 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import * as history from './model.mjs'
+const row={date:'2024-02-29',km:1200,issue:'Колёса',work:'Смена шин',parts:'Вентиль',cost:120,labor:280}
+const other={...row,date:'2023-01-01',km:500,issue:'ТО',cost:0,labor:0,parts:''}
+
+test("Искать по данным ремонта без совпадений с названиями кнопок",()=>{
+  assert.ok(!history.matches(row,{q:'Изменить'}))
+  assert.ok(history.matches(row,{q:'29.02.2024'}))
+})

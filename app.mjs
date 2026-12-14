@@ -1,4 +1,4 @@
-import {today,expenses,schedule} from './model.mjs'
+import {today,expenses,schedule,matches} from './model.mjs'
 const $=q=>document.querySelector(q)
 const main=$('main'), dialog=$('dialog'), form=$('form')
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -23,7 +23,7 @@ function filterHistory(){
   const q=$('#search').value.toLocaleLowerCase('ru').trim()
   let found=0
   for(const item of document.querySelectorAll('#history article')){
-    item.hidden=!item.textContent.toLocaleLowerCase('ru').includes(q)
+    item.hidden=!matches(state.records[item.dataset.index],{q})
     if(!item.hidden)found++
   }
   $('#empty').hidden=!q||found>0
@@ -54,7 +54,7 @@ function render(){
     <input id="search" type="search" aria-label="Поиск по истории" placeholder="Поиск по работам, запчастям и датам">
     <p id="empty" hidden>Ничего не найдено</p>
     ${records.map((r,i)=>({...r,i})).sort((a,b)=>b.date.localeCompare(a.date)||b.km-a.km||b.i-a.i).map(r=>`
-      <article><div>${date(r.date)}　·　${n(r.km)} км<h3>${esc(r.issue)}</h3>
+      <article data-index="${r.i}"><div>${date(r.date)}　·　${n(r.km)} км<h3>${esc(r.issue)}</h3>
       Работы — ${esc(r.work)} · ${rub(r.labor)}<br>Запчасти — ${esc(r.parts||'нет')} · ${rub(r.cost)}</div>
       <div><b>${rub(r.labor+r.cost)}</b>${btn('repair:'+r.i,'Изменить')+btn('erase:'+r.i,'Удалить')}</div></article>`).join('')||'Записей пока нет'}</section>
     <section id="tasks"><div class="row"><h2>Обслуживание</h2>${btn('task','＋ Напоминание')}</div>
