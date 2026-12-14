@@ -78,3 +78,12 @@ export function order(a,b,key){
   if(key==='km')return b.km-a.km||latest
   return latest
 }
+
+export function report(rows){
+  const totals={labor:0,parts:0}
+  for(const r of rows){
+    totals.labor+=r.labor
+    totals.parts+=r.cost
+  }
+  return totals
+}

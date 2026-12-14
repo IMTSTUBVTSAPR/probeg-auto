@@ -55,3 +55,9 @@ test("Сортировать визиты по убыванию цены",()=>{
 test("Упорядочивать ремонты по показанию одометра независимо от даты",()=>{
   assert.ok(history.order({...other,km:2000},row,'km')<0)
 })
+
+test("Разделить расходы выборки на работу и детали",()=>{
+  const s=history.report([row,other])
+  assert.equal(s.parts,120)
+  assert.equal(s.labor,280)
+})

@@ -61,3 +61,7 @@ article[hidden]{display:none}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;align-items:end;margin-bottom:12px}
 .filters label{min-width:0;font-size:14px}
 select{font:inherit;width:100%;padding:9px;border-radius:12px;border:1px solid #ccd7d7;background:white}
+
+summary{cursor:pointer;font-weight:600;color:#196652;padding:10px 0}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;background:#f1f6f5;padding:16px;border-radius:12px}
+dd{margin:0;color:#152831;font-weight:bold}
