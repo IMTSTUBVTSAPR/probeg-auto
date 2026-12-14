@@ -43,3 +43,9 @@ test("Проверять стоимость работ в целых рубля�
   s.records[0].labor=5.5
   assert.throws(()=>validate(s),/Цена работ/)
 })
+
+test("Сообщать о некорректной сумме запчастей отдельно от работ",()=>{
+  const s=demo()
+  s.records[0].cost='100'
+  assert.throws(()=>validate(s),/Цена запчастей/)
+})
