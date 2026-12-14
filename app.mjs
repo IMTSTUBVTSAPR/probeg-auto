@@ -193,6 +193,11 @@ main.onclick=e=>{
     return s
   }
   $('dialog [role=alert]').textContent=''
+  const year=form.elements.namedItem('year')
+  if(year){
+    year.min='1886'
+    year.max=String(new Date().getFullYear()+1)
+  }
   dialog.dataset.origin=e.target.dataset.action
   dialog.showModal()
   const focus=form.querySelector('input')||$('#cancel')
