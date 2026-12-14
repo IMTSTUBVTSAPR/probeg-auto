@@ -139,3 +139,9 @@ test("Экспортировать график ТО с пустыми откл�
   state.tasks[0].distance=0
   assert.ok(history.tasksCsv(state).split('\r\n').some(line=>line.endsWith(';""')))
 })
+
+test("Выгружать сгруппированные расходы без персональных подробностей",()=>{
+  const out=history.csv(history.periods([row,row]))
+  assert.ok(out.endsWith('"2024-02";"800"'))
+  assert.ok(!out.includes(row.issue))
+})

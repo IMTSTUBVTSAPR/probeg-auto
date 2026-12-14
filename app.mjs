@@ -1,4 +1,4 @@
-import {today,expenses,schedule,matches,order,report,periods,restore,repairsCsv,tasksCsv} from './model.mjs'
+import {today,expenses,schedule,matches,order,report,periods,restore,repairsCsv,tasksCsv,csv} from './model.mjs'
 const $=q=>document.querySelector(q)
 const main=$('main'), dialog=$('dialog'), form=$('dialog form')
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -60,6 +60,7 @@ function filterHistory(){
   ]
   $('#report dl').innerHTML=metrics.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')
   const groups=periods(visible,+$('#period').value)
+  $('#summaryCsv').onclick=()=>download('expenses-'+today()+'.csv',csv([['Период','Расходы, ₽'],...groups]),'text/csv;charset=utf-8')
   const max=Math.max(1,...groups.map(g=>g[1]))
   $('#chart').innerHTML=groups.map(([k,v])=>`<label class="bar">${k}<meter max="${max}" value="${v}"></meter>${rub(v)}</label>`).join('')
   $('#report').hidden=!found
@@ -108,7 +109,8 @@ function render(){
 </div></form>
     <button id="csv">Скачать выборку CSV</button>
     <div id="found" role="status"></div>
-    <details id="report"><summary>Статистика выборки</summary><dl></dl><label>Сгруппировать<select id="period"><option value="7">По месяцам</option><option value="4">По годам</option></select></label><div id="chart"></div></details>
+    <details id="report"><summary>Статистика выборки</summary><dl></dl><label>Сгруппировать<select id="period"><option value="7">По месяцам</option><option value="4">По годам</option></select></label><button id="summaryCsv">Итоги CSV</button>
+<div id="chart"></div></details>
     <p id="empty" hidden>Ничего не найдено</p>
     ${records.map((r,i)=>({...r,i})).map(r=>`
       <article data-index="${r.i}"><div>${date(r.date)}　·　${n(r.km)} км<h3>${esc(r.issue)}</h3>
