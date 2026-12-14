@@ -111,3 +111,10 @@ export function periods(rows,width=7){
   }
   return [...groups].sort(([a],[b])=>b.localeCompare(a))
 }
+
+export function restore(raw,rev){
+  let data
+  try{data=JSON.parse(raw)}catch{throw Error('Не удалось прочитать JSON')}
+  validate(data)
+  return {...data,rev}
+}

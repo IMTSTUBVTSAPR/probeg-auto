@@ -1,4 +1,4 @@
-import {today,expenses,schedule,matches,order,report,periods} from './model.mjs'
+import {today,expenses,schedule,matches,order,report,periods,restore} from './model.mjs'
 const $=q=>document.querySelector(q)
 const main=$('main'), dialog=$('dialog'), form=$('dialog form')
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -85,7 +85,7 @@ function render(){
       <small>${c.year} ГОД</small><h2>${esc(c.brand)} ${esc(c.model)}</h2><b>${n(c.km)} км</b><br>${btn('car','Изменить карточку')}</section>
       <section><h2>Ближайшее ТО</h2>${queue.length?task(queue[0],true):btn('task','Создать напоминание')}</section></div>
     <div class="stats">${expenses(records).map((v,i)=>`<section><span>${['За месяц','За год','За всё время'][i]}</span><b>${rub(v)}</b></section>`).join('')}</div>
-    <div id="tools"><button id="backup">Скачать копию JSON</button></div>
+    <div id="tools"><button id="backup">Скачать копию JSON</button><button id="restore">Загрузить копию</button><input id="file" type="file" accept=".json" hidden><span id="fileError" role="alert"></span></div>
     <section id="history"><h2>История ремонта · ${records.length}</h2>
     <form id="filters"><input name="q" id="search" type="search" aria-label="Поиск по истории" placeholder="Поиск по работам, запчастям и датам">
     <div class="filters"><label>С даты<input type="date" name="from"></label><label>По дату<input type="date" name="to"></label>
@@ -115,6 +115,18 @@ function render(){
     ${queue.map(x=>task(x)).join('')}</section>`
   for(const [k,v] of previous)$('#filters').elements.namedItem(k).value=v
   $('#backup').onclick=()=>download('journal-'+today()+'.json',JSON.stringify(state,null,2),'application/json')
+  $('#restore').onclick=()=>$('#file').click()
+  $('#file').onchange=async e=>{
+    const file=e.target.files[0]
+    if(!file)return
+    e.target.value=''
+    try{
+      const data=restore(await file.text(),state.rev)
+      if(!confirm('Заменить текущий журнал из копии?'))return
+      state=await api(data)
+      render()
+    }catch(error){$('#fileError').textContent=error.message}
+  }
   $('#period').onchange=filterHistory
   $('#filters').oninput=filterHistory
   $('#filters').onreset=()=>queueMicrotask(filterHistory)

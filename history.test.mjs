@@ -116,3 +116,9 @@ test("Построить диаграмму расходов по месяцам
 test("Сравнивать расходы по годам без смены фильтров",()=>{
   assert.deepEqual(history.periods([row,{...row,date:'2024-04-04'}],4),[['2024',800]])
 })
+
+test("Восстанавливать проверенную копию с текущей версией для защиты от конфликтов",()=>{
+  const data=history.demo()
+  assert.equal(history.restore(JSON.stringify(data),12).rev,12)
+  assert.throws(()=>history.restore('!',0),/JSON/)
+})
