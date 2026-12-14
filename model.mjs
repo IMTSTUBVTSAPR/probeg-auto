@@ -70,3 +70,9 @@ export function matches(r,f={}){
   const haystack=normalize(text)
   return normalize(f.q||'').trim().split(/\s+/).every(word=>haystack.includes(word))
 }
+
+export function order(a,b,key){
+  const latest=b.date.localeCompare(a.date)||b.km-a.km||b.i-a.i
+  if(key==='old')return -latest
+  return latest
+}

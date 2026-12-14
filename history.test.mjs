@@ -42,3 +42,8 @@ test("Находить визиты с запчастями даже при ну
   assert.ok(history.matches({...row,cost:0},{parts:'yes'}))
   assert.ok(history.matches(other,{parts:'no'}))
 })
+
+test("Переключать направление хронологии с сохранением индексов записей",()=>{
+  assert.ok(history.order(row,other,'old')>0)
+  assert.ok(history.order(row,other)<0)
+})

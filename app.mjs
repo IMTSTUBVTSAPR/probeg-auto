@@ -1,4 +1,4 @@
-import {today,expenses,schedule,matches} from './model.mjs'
+import {today,expenses,schedule,matches,order} from './model.mjs'
 const $=q=>document.querySelector(q)
 const main=$('main'), dialog=$('dialog'), form=$('dialog form')
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -23,8 +23,12 @@ function filterHistory(){
   const filters=Object.fromEntries(new FormData($('#filters')))
   const invalid=(filters.from&&filters.to&&filters.from>filters.to)||
     [['low','high'],['min','max']].some(([lo,hi])=>filters[lo]&&filters[hi]&&+filters[lo]>+filters[hi])
+  const items=Array.from(document.querySelectorAll('#history article'))
+  const entry=item=>({...state.records[item.dataset.index],i:+item.dataset.index})
+  items.sort((a,b)=>order(entry(a),entry(b),filters.sort))
+  $('#history').append(...items)
   let found=0
-  for(const item of document.querySelectorAll('#history article')){
+  for(const item of items){
     item.hidden=!matches(state.records[item.dataset.index],filters)
     if(!item.hidden)found++
   }
@@ -65,11 +69,12 @@ function render(){
     
 <label>Запчасти<select name="parts"><option value="">Все визиты</option><option value="yes">С деталями</option><option value="no">Без деталей</option></select></label>
     
+<label>Порядок<select name="sort"><option value="">Сначала новые</option><option value="old">Сначала старые</option></select></label>
 <button type="reset">Сбросить фильтры</button>
 </div></form>
     <div id="found" role="status"></div>
     <p id="empty" hidden>Ничего не найдено</p>
-    ${records.map((r,i)=>({...r,i})).sort((a,b)=>b.date.localeCompare(a.date)||b.km-a.km||b.i-a.i).map(r=>`
+    ${records.map((r,i)=>({...r,i})).map(r=>`
       <article data-index="${r.i}"><div>${date(r.date)}　·　${n(r.km)} км<h3>${esc(r.issue)}</h3>
       Работы — ${esc(r.work)} · ${rub(r.labor)}<br>Запчасти — ${esc(r.parts||'нет')} · ${rub(r.cost)}</div>
       <div><b>${rub(r.labor+r.cost)}</b>${btn('repair:'+r.i,'Изменить')+btn('erase:'+r.i,'Удалить')}</div></article>`).join('')||'Записей пока нет'}</section>
