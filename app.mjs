@@ -203,7 +203,11 @@ form.onsubmit=async e=>{
   e.preventDefault()
   const previousAction=dialog.dataset.origin
   const submit=$('form .primary')
+  if(submit.disabled)return
   submit.disabled=true
+  $('#cancel').disabled=true
+  form.setAttribute('aria-busy','true')
+  dialog.oncancel=event=>event.preventDefault()
   try{state=await api(save())
     dialog.close()
     render()
@@ -216,7 +220,12 @@ form.onsubmit=async e=>{
     alert.textContent=err.message
     alert.focus()
   }
-  finally{submit.disabled=false}
+  finally{
+    dialog.oncancel=null
+    submit.disabled=false
+    $('#cancel').disabled=false
+    form.removeAttribute('aria-busy')
+  }
 }
 try{state=await api();render()}catch(err){main.textContent=err.message}
 let renderedDay=today()
