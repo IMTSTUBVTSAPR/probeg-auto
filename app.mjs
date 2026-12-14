@@ -225,6 +225,20 @@ main.onclick=e=>{
     form.elements.namedItem('km').after('Минимум по записям: '+n(floor)+' км')
   }
   if(group==='task'){
+    const preview=document.createElement('output')
+    $('dialog section').append(preview)
+    const updateDeadline=()=>{
+      const values=Object.fromEntries(new FormData(form))
+      const task={date:values.date,days:+values.days,distance:+values.distance,km:+values.km}
+      preview.textContent=''
+      if(!task.date||task.date.length!==10||task.days>36500||task.days<0||!Number.isFinite(task.days)||!(task.days||task.distance))return
+      const [next]=schedule({tasks:[task],car:source.car})
+      preview.textContent='Следующее ТО: '+[task.days&&date(next.date),task.distance&&n(task.km+task.distance)+' км'].filter(Boolean).join(' или ')
+    }
+    for(const field of form.querySelectorAll('input'))field.addEventListener('input',updateDeadline)
+    updateDeadline()
+  }
+  if(group==='task'){
     const days=form.elements.namedItem('days')
     const km=form.elements.namedItem('distance')
     days.max='36500'
