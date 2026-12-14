@@ -76,3 +76,9 @@ test("Зафиксировать MIME для браузерных модулей
     assert.match(res.headers.get('content-type'),/javascript|json/)
   }
 })
+
+test("Ограничить передачу сведений о локальном журнале другим сайтам",async()=>{
+  const res=await request()
+  assert.equal(res.headers.get('cross-origin-resource-policy'),'same-origin')
+  assert.equal(res.headers.get('referrer-policy'),'no-referrer')
+})
