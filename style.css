@@ -99,3 +99,5 @@ button:disabled{opacity:.55;cursor:not-allowed}form[aria-busy] button{cursor:pro
 .car{display:flex;flex-direction:column;align-items:flex-start}.car br{display:none}.car button{margin-top:auto;max-width:52%}.car b{margin-bottom:16px}@media(max-width:460px){.car svg{width:40%}.car h2,.car button,.car b{max-width:60%}}
 
 #history,#tasks{scroll-margin:20px}
+
+output{display:block;color:#18533f;font-weight:700;font-size:18px;margin:12px 0}

@@ -211,6 +211,16 @@ main.onclick=e=>{
     days.oninput=km.oninput=update
     update()
   }
+  if(group==='repair'){
+    const output=document.createElement('output')
+    $('dialog section').append(output)
+    const update=()=>{
+      const amount=['labor','cost'].reduce((sum,name)=>sum+(form.elements.namedItem(name).valueAsNumber||0),0)
+      output.textContent='Итого: '+rub(amount)
+    }
+    for(const name of ['labor','cost'])form.elements.namedItem(name).oninput=update
+    update()
+  }
   dialog.dataset.origin=e.target.dataset.action
   dialog.showModal()
   const focus=form.querySelector('input')||$('#cancel')
