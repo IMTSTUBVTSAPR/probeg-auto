@@ -171,7 +171,7 @@ main.onclick=e=>{
   const obj=a==='fresh'?{}:group==='car'?source.car:id===undefined?initial:{...source[key][id]}
   if(a==='done')Object.assign(obj,{date:today(),km:source.car.km})
   $('dialog h2').textContent=({car:'Карточка машины',fresh:'Начать свой журнал',repair:'Запись о ремонте',task:'Напоминание',done:'Отметить ТО',remove:'Удалить напоминание?',erase:'Удалить запись о ремонте?'})[a]
-  $('dialog section').innerHTML=a==='erase'?esc(source.records[id].issue)+' · '+date(source.records[id].date)+' · '+rub(source.records[id].labor+source.records[id].cost)+'<p>Запись исчезнет из истории и расчёта расходов. Показание одометра сохранится.</p>':a==='remove'?esc(source.tasks[id].name):
+  $('dialog section').innerHTML=a==='erase'?esc(source.records[id].issue)+' · '+date(source.records[id].date)+' · '+rub(source.records[id].labor+source.records[id].cost)+'<p>Запись исчезнет из истории и расчёта расходов. Показание одометра сохранится.</p>':a==='remove'?esc(source.tasks[id].name)+'<p>Будущие сроки для этого ТО больше не появятся. История ремонтов останется.</p>':
     (group==='task'?'Укажите дату и пробег последнего ТО. Ноль отключает один из интервалов.':a==='fresh'?'После сохранения все демозаписи будут удалены.':'')+
     fields[group].map(([key,label,type='text'])=>`<label>${label}<input name="${key}" type="${type}" value="${esc(obj[key]??'')}" ${key==='parts'?'':'required'} ${type==='number'?'min="0" max="9999999"':type==='date'?'max="'+today()+'"':'maxlength="500"'}></label>`).join('')
   const destructive=['remove','erase'].includes(a)
