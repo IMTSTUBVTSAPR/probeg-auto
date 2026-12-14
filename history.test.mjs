@@ -95,3 +95,8 @@ test("Показывать размах показаний одометра в �
   assert.equal(history.report([other,row]).span,700)
   assert.equal(history.report([]).span,0)
 })
+
+test("Оценивать затраты на тысячу километров между крайними показаниями",()=>{
+  assert.equal(history.report([row,other]).perThousand,571)
+  assert.equal(history.report([row,row]).perThousand,null)
+})

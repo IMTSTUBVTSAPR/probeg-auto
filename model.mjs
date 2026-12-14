@@ -96,5 +96,6 @@ export function report(rows){
   totals.gap=dates.length<2?null:Math.round((Date.parse(dates.at(-1))-Date.parse(dates[0]))/86400000/(dates.length-1))
   const mileage=rows.map(r=>r.km)
   totals.span=mileage.length?Math.max(...mileage)-Math.min(...mileage):0
+  totals.perThousand=totals.span?Math.round(1000*(totals.parts+totals.labor)/totals.span):null
   return totals
 }

@@ -44,6 +44,7 @@ function filterHistory(){
     ,['Дней с работами',n(stats.visits)]
     ,['Между визитами',stats.gap===null?'—':stats.gap+' дн.']
     ,['Разница пробега',n(stats.span)+' км']
+    ,['На 1 000 км выборки',stats.perThousand===null?'—':rub(stats.perThousand)]
   ]
   $('#report dl').innerHTML=metrics.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')
   $('#report').hidden=!found
