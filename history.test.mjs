@@ -100,3 +100,7 @@ test("Оценивать затраты на тысячу километров �
   assert.equal(history.report([row,other]).perThousand,571)
   assert.equal(history.report([row,row]).perThousand,null)
 })
+
+test("Выводить фактические границы периода в статистике",()=>{
+  assert.deepEqual(history.report([row,other]).range,[other.date,row.date])
+})

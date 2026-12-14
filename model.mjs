@@ -97,5 +97,6 @@ export function report(rows){
   const mileage=rows.map(r=>r.km)
   totals.span=mileage.length?Math.max(...mileage)-Math.min(...mileage):0
   totals.perThousand=totals.span?Math.round(1000*(totals.parts+totals.labor)/totals.span):null
+  totals.range=dates.length?[dates[0],dates.at(-1)]:[]
   return totals
 }
