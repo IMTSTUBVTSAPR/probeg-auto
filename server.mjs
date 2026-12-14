@@ -61,5 +61,5 @@ http.createServer(async(req,res)=>{
     data.rev++
     save(data)
     send(200,data)
-  }catch(e){console.error(e);send(500,'Ошибка хранилища')}
+  }catch(e){console.error(e);send(500,'Не удалось прочитать или сохранить журнал. Проверьте файл данных, права и свободное место.')}
 }).listen(Number(process.env.PORT||3087),process.env.HOST||'127.0.0.1',function(){console.log(this.address().port)})

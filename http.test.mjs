@@ -126,3 +126,15 @@ test("Не выдавать повреждённый файл как испра�
     assert.equal(fs.readFileSync(path,'utf8'),'{}')
   }finally{fs.writeFileSync(path,original)}
 })
+
+test("Сообщать о сбое записи без потери действующей версии",async()=>{
+  const dirLock=dir+'/journal.json.tmp'
+  const state=await (await request()).json()
+  fs.mkdirSync(dirLock)
+  try{
+    const res=await put(JSON.stringify(state))
+    assert.equal(res.status,500)
+    assert.match(await res.json(),/свободное место/)
+    assert.deepEqual(await (await request()).json(),state)
+  }finally{fs.rmdirSync(dirLock)}
+})
