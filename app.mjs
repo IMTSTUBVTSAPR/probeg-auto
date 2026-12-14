@@ -221,6 +221,15 @@ main.onclick=e=>{
     for(const name of ['labor','cost'])form.elements.namedItem(name).oninput=update
     update()
   }
+  if(group==='repair'||group==='task'){
+    const reading=form.elements.namedItem('km')
+    const hint=document.createElement('span')
+    reading.after(hint)
+    reading.oninput=()=>{
+      hint.textContent=reading.valueAsNumber>source.car.km?'Одометр машины обновится при сохранении':''
+    }
+    reading.oninput()
+  }
   dialog.dataset.origin=e.target.dataset.action
   dialog.showModal()
   const focus=form.querySelector('input')||$('#cancel')
