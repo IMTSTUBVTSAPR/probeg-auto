@@ -37,3 +37,9 @@ test("Указать минимальный пробег по истории п�
   s.car.km=100
   assert.throws(()=>validate(s),/68420/)
 })
+
+test("Проверять стоимость работ в целых рублях с понятной ошибкой",()=>{
+  const s=demo()
+  s.records[0].labor=5.5
+  assert.throws(()=>validate(s),/Цена работ/)
+})

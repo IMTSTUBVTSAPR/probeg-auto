@@ -31,6 +31,7 @@ export function validate(state){
   }
   for(const r of records){
     check(r && typeof r==='object'&&!Array.isArray(r),'Повреждена запись ремонта')
+    check(num(r.labor),'Цена работ должна быть целым числом от 0 до 9999999 ₽')
     check(dateOK(r.date)&&r.date<=today()&&num(r.km)&&r.km<=c.km,'Проверьте дату и пробег ремонта')
     check(str(r.issue)&&str(r.work)&&typeof r.parts==='string'&&r.parts.length<=500&&num(r.labor)&&num(r.cost))
   }
