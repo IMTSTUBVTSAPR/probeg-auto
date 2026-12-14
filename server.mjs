@@ -34,7 +34,11 @@ http.createServer(async(req,res)=>{
       res.writeHead(200,{'Content-Length':body.length,'Content-Type':page[1]+'; charset=utf-8'})
       return res.end(body)
     }
-    const read=()=>JSON.parse(fs.readFileSync(file,'utf8'))
+    const read=()=>{
+      const current=JSON.parse(fs.readFileSync(file,'utf8'))
+      validate(current)
+      return current
+    }
     if(req.method=='GET') return send(200,read())
     if(req.headers.origin&&req.headers.origin!=='http://'+req.headers.host)
       return send(403,'Сохранение разрешено только из журнала')

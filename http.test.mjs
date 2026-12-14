@@ -115,3 +115,14 @@ test("Исключить потерю резервной копии при от�
   assert.equal((await put('null')).status,400)
   assert.deepEqual(snapshot(),prev)
 })
+
+test("Не выдавать повреждённый файл как исправную сервисную книжку",async()=>{
+  const path=dir+'/journal.json'
+  const original=fs.readFileSync(path)
+  try{
+    fs.writeFileSync(path,'{}')
+    assert.equal((await request()).status,500)
+    assert.equal((await put(JSON.stringify(demo()))).status,500)
+    assert.equal(fs.readFileSync(path,'utf8'),'{}')
+  }finally{fs.writeFileSync(path,original)}
+})
