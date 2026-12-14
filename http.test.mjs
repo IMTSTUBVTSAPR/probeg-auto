@@ -64,3 +64,7 @@ test("Ограничить размер запроса ещё до накопл�
   const res=await put('x'.repeat(8000001))
   assert.equal(res.status,413)
 })
+
+test("Проверить ограничение длины журнала для многобайтного текста",async()=>{
+  assert.equal((await put('я'.repeat(2000001))).status,413)
+})
