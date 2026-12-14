@@ -55,3 +55,5 @@ svg{width:48%}
 .car h2{font-size:24px}
 article div:last-child{text-align:left}
 }
+article[hidden]{display:none}
+#search{margin:12px 0}

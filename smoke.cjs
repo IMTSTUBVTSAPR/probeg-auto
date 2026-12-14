@@ -36,8 +36,13 @@ const assert=require('node:assert/strict')
  assert.equal(state.tasks[0].km,1300)
  await edit('remove:0',{})
  assert.equal(state.tasks.length,0)
+ await p.fill('#search','свечи')
+ await p.waitForSelector('#empty')
+ await p.fill('#search','фильтр')
+ await p.waitForSelector('#history article')
  await edit('erase:0',{})
  assert.equal(state.records.length,0)
  console.log('Chrome OK')
  }finally{await b.close()}
 })()
+

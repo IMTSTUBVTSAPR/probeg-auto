@@ -19,7 +19,17 @@ function task({t,i,days,km,date:d,rank},compact=false){
     <h3>${esc(t.name)}</h3>${left.join('<br>')}</div>
     ${compact?'<a href="#tasks">Все ТО ↓</a>':'<div>'+btn('task:'+i,'Изменить')+btn('done:'+i,'Выполнено')+btn('remove:'+i,'Удалить')+'</div>'}</article>`
 }
+function filterHistory(){
+  const q=$('#search').value.toLocaleLowerCase('ru').trim()
+  let found=0
+  for(const item of document.querySelectorAll('#history article')){
+    item.hidden=!item.textContent.toLocaleLowerCase('ru').includes(q)
+    if(!item.hidden)found++
+  }
+  $('#empty').hidden=!q||found>0
+}
 function render(){
+  const query=$('#search')?.value||''
   const {car:c,records,sample}=state
   const queue=schedule(state)
   main.innerHTML=`
@@ -41,6 +51,8 @@ function render(){
       <section><h2>Ближайшее ТО</h2>${queue.length?task(queue[0],true):btn('task','Создать напоминание')}</section></div>
     <div class="stats">${expenses(records).map((v,i)=>`<section><span>${['За месяц','За год','За всё время'][i]}</span><b>${rub(v)}</b></section>`).join('')}</div>
     <section id="history"><h2>История ремонта · ${records.length}</h2>
+    <input id="search" type="search" aria-label="Поиск по истории" placeholder="Поиск по работам, запчастям и датам">
+    <p id="empty" hidden>Ничего не найдено</p>
     ${records.map((r,i)=>({...r,i})).sort((a,b)=>b.date.localeCompare(a.date)||b.km-a.km||b.i-a.i).map(r=>`
       <article><div>${date(r.date)}　·　${n(r.km)} км<h3>${esc(r.issue)}</h3>
       Работы — ${esc(r.work)} · ${rub(r.labor)}<br>Запчасти — ${esc(r.parts||'нет')} · ${rub(r.cost)}</div>
@@ -48,6 +60,9 @@ function render(){
     <section id="tasks"><div class="row"><h2>Обслуживание</h2>${btn('task','＋ Напоминание')}</div>
     Срок наступит по первому из двух условий. В скобках указан остаток.
     ${queue.map(x=>task(x)).join('')}</section>`
+  $('#search').value=query
+  $('#search').oninput=filterHistory
+  filterHistory()
 }
 const number=(key,label)=>[key,label,'number']
 const base=[['date','Дата','date'],number('km','Пробег, км')]
@@ -100,5 +115,12 @@ form.onsubmit=async e=>{
   finally{submit.disabled=false}
 }
 try{state=await api();render()}catch(err){main.textContent=err.message}
-setInterval(()=>{if(!dialog.open&&state)render()},60000)
+let renderedDay=today()
+setInterval(()=>{
+  if(!dialog.open&&state&&renderedDay!==today()){
+    renderedDay=today()
+    render()
+  }
+},60000)
+
 
