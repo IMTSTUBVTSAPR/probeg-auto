@@ -87,3 +87,9 @@ test("Отклонять сохранение со стороннего исто
   const res=await put(JSON.stringify(demo()),{Origin:'https://example.org'})
   assert.equal(res.status,403)
 })
+
+test("Проверить отсутствие кэширования журнала после закрытия страницы",async()=>{
+  for(const path of ['/','/api']){
+    assert.equal((await request(path)).headers.get('cache-control'),'no-store')
+  }
+})
