@@ -31,3 +31,9 @@ test("Пояснять допустимые границы года выпуск
   s.car.year=new Date().getFullYear()+2
   assert.throws(()=>validate(s),/Год выпуска/)
 })
+
+test("Указать минимальный пробег по истории при исправлении одометра",()=>{
+  const s=demo()
+  s.car.km=100
+  assert.throws(()=>validate(s),/68420/)
+})
