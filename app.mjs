@@ -122,7 +122,11 @@ function render(){
     e.target.value=''
     try{
       const data=restore(await file.text(),state.rev)
-      if(!confirm('Заменить текущий журнал из копии?'))return
+      const description=[data.car.brand+' '+data.car.model+' · '+data.car.year,
+        n(data.car.km)+' км','Ремонтов: '+data.records.length+', напоминаний: '+data.tasks.length,
+        data.sample?'Демонстрационные данные':'Личный журнал',
+        'Заменить текущий журнал? Несохранённые в копии записи будут потеряны.']
+      if(!confirm(description.join('\n')))return
       state=await api(data)
       render()
     }catch(error){$('#fileError').textContent=error.message}
