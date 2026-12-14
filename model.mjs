@@ -74,5 +74,6 @@ export function matches(r,f={}){
 export function order(a,b,key){
   const latest=b.date.localeCompare(a.date)||b.km-a.km||b.i-a.i
   if(key==='old')return -latest
+  if(key==='expensive')return b.cost+b.labor-a.cost-a.labor||latest
   return latest
 }

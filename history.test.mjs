@@ -47,3 +47,7 @@ test("Переключать направление хронологии с со
   assert.ok(history.order(row,other,'old')>0)
   assert.ok(history.order(row,other)<0)
 })
+
+test("Сортировать визиты по убыванию цены",()=>{
+  assert.ok(history.order(other,row,'expensive')>0)
+})
