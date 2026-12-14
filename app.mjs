@@ -174,7 +174,9 @@ main.onclick=e=>{
   $('dialog section').innerHTML=a==='erase'?esc(source.records[id].issue):a==='remove'?esc(source.tasks[id].name):
     (group==='task'?'Укажите дату и пробег последнего ТО. Ноль отключает один из интервалов.':a==='fresh'?'После сохранения все демозаписи будут удалены.':'')+
     fields[group].map(([key,label,type='text'])=>`<label>${label}<input name="${key}" type="${type}" value="${esc(obj[key]??'')}" ${key==='parts'?'':'required'} ${type==='number'?'min="0" max="9999999"':type==='date'?'max="'+today()+'"':'maxlength="500"'}></label>`).join('')
-  $('form .primary').textContent=['remove','erase'].includes(a)?'Удалить':'Сохранить'
+  const destructive=['remove','erase'].includes(a)
+  $('dialog .primary').textContent=destructive?'Удалить':a==='done'?'Подтвердить ТО':'Сохранить'
+  $('dialog .primary').classList.toggle('danger',destructive)
   save=()=>{
     const s=structuredClone(source), c=s.car, list=s[key]
     if(a==='erase'||a==='remove'){

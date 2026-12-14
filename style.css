@@ -101,3 +101,5 @@ button:disabled{opacity:.55;cursor:not-allowed}form[aria-busy] button{cursor:pro
 #history,#tasks{scroll-margin:20px}
 
 output{display:block;color:#18533f;font-weight:700;font-size:18px;margin:12px 0}
+
+button.danger{background:#a43222;color:white}
