@@ -21,12 +21,14 @@ function task({t,i,days,km,date:d,rank},compact=false){
 }
 function filterHistory(){
   const filters=Object.fromEntries(new FormData($('#filters')))
+  const invalid=(filters.from&&filters.to&&filters.from>filters.to)||
+    [['low','high'],['min','max']].some(([lo,hi])=>filters[lo]&&filters[hi]&&+filters[lo]>+filters[hi])
   let found=0
   for(const item of document.querySelectorAll('#history article')){
     item.hidden=!matches(state.records[item.dataset.index],filters)
     if(!item.hidden)found++
   }
-  $('#found').textContent='Найдено: '+found+' из '+state.records.length
+  $('#found').textContent=invalid?'Начало диапазона больше конца':'Найдено: '+found+' из '+state.records.length
   $('#empty').hidden=!state.records.length||found>0
 }
 function render(){
