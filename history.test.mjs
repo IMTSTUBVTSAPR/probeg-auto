@@ -81,3 +81,7 @@ test("Оценивать долю деталей в бюджете ремонт�
   assert.equal(history.report([row]).share,30)
   assert.equal(history.report([other]).share,0)
 })
+
+test("Считать уникальные дни обращения независимо от количества работ",()=>{
+  assert.equal(history.report([row,row,other]).visits,2)
+})

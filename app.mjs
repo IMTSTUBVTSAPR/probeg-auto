@@ -41,6 +41,7 @@ function filterHistory(){
     ,['Медиана',rub(stats.median)]
     ,['Самый дорогой визит',stats.peak?rub(stats.peak.labor+stats.peak.cost)+' · '+date(stats.peak.date):'—']
     ,['Доля запчастей',stats.share+' %']
+    ,['Дней с работами',n(stats.visits)]
   ]
   $('#report dl').innerHTML=metrics.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')
   $('#report').hidden=!found
