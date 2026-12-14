@@ -93,5 +93,6 @@ export function report(rows){
   totals.share=Math.round(100*totals.parts/(totals.labor+totals.parts||1))
   const dates=[...new Set(rows.map(r=>r.date))].sort()
   totals.visits=dates.length
+  totals.gap=dates.length<2?null:Math.round((Date.parse(dates.at(-1))-Date.parse(dates[0]))/86400000/(dates.length-1))
   return totals
 }

@@ -85,3 +85,8 @@ test("Оценивать долю деталей в бюджете ремонт�
 test("Считать уникальные дни обращения независимо от количества работ",()=>{
   assert.equal(history.report([row,row,other]).visits,2)
 })
+
+test("Оценивать средний промежуток между днями ремонта",()=>{
+  assert.equal(history.report([row,{...row,date:'2024-03-01'}]).gap,1)
+  assert.equal(history.report([row]).gap,null)
+})
