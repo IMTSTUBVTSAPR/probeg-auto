@@ -7,7 +7,7 @@ export function demo(){
     {date:ago(0),km:68420,issue:'Скрип при торможении',work:'Замена передних колодок',parts:'Комплект колодок',labor:2400,cost:5600},
     {date:ago(32),km:67000,issue:'Плановое ТО',work:'Замена масла и фильтра',parts:'Масло 5W-30, фильтр',labor:1500,cost:6200},
     {date:ago(120),km:61200,issue:'Слабый обдув',work:'Замена салонного фильтра',parts:'Угольный фильтр',labor:600,cost:1400}]
-  return {rev:0,sample:true,car:{brand:'Mazda',model:'CX-5',year:2020,km:68420},records,tasks:[]}
+  return {rev:0,sample:true,car:{brand:'Mazda',model:'CX-5',year:2020,km:68420},records,tasks:[{name:'Перестановка шин',date:ago(80),km:63600,days:90,distance:5000},{name:'Замена масла',date:ago(32),km:67000,days:365,distance:10000}]}
 }
 function check(ok,msg='Проверьте заполнение полей'){
   if(!ok) throw Error(msg)
@@ -17,6 +17,10 @@ const num=x=>Number.isInteger(x)&&x>=0&&x<=9999999
 export function validate({car:c,records,tasks,sample}){
   check(typeof sample==='boolean'&&Array.isArray(records)&&Array.isArray(tasks))
   check(str(c.brand)&&str(c.model)&&num(c.year)&&c.year>=1886&&c.year<=new Date().getFullYear()+1&&num(c.km))
+  for(const t of tasks){
+    check(str(t.name)&&num(t.km)&&t.km<=c.km&&dateOK(t.date)&&t.date<=today(),'Проверьте исходную дату и пробег ТО')
+    check(num(t.days)&&t.days<=36500&&num(t.distance)&&(t.days||t.distance),'Укажите хотя бы один интервал')
+  }
   for(const r of records){
     check(dateOK(r.date)&&r.date<=today()&&num(r.km)&&r.km<=c.km,'Проверьте дату и пробег ремонта')
     check(str(r.issue)&&str(r.work)&&typeof r.parts==='string'&&r.parts.length<=500&&num(r.labor)&&num(r.cost))
@@ -27,4 +31,14 @@ function dateOK(x){
 }
 export function expenses(records,day=today()){
   return [7,4,0].map(n=>records.reduce((sum,r)=>sum+(r.date.startsWith(day.slice(0,n))?r.labor+r.cost:0),0))
+}
+
+export function schedule({tasks,car},day=today()){
+  return tasks.map((t,i)=>{
+    const target=new Date(Date.parse(t.date)+t.days*86400000)
+    const days=t.days?(target-Date.parse(day))/86400000:Infinity
+    const km=t.distance?t.km+t.distance-car.km:Infinity
+    const rank=Math.min(days/t.days,km/t.distance)
+    return {i,t,days,km,rank,date:target.toISOString().slice(0,10)}
+  }).sort((a,b)=>a.rank-b.rank)
 }
