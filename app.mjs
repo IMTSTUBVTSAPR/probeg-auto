@@ -75,15 +75,90 @@ function filterHistory(){
   $('#report').hidden=!found
   $('#empty').hidden=!state.records.length||found>0
 }
+const crestaArt=`<svg class="cresta-art" viewBox="0 0 1000 330" role="img" aria-label="Toyota Cresta X90 в профиль, серый металлик Тайфун">
+  <defs>
+    <linearGradient id="typhoon" x2="0" y2="1">
+      <stop stop-color="#e3e6e7"/><stop offset=".053" stop-color="#a7b9c9"/>
+      <stop offset=".34" stop-color="#8097ac"/><stop offset=".425" stop-color="#c0d0dd"/>
+      <stop offset=".463" stop-color="#a3b6c8"/><stop offset=".55" stop-color="#8299af"/>
+      <stop offset=".77" stop-color="#566e84"/><stop offset=".8" stop-color="#8ca0b2"/>
+      <stop offset=".95" stop-color="#52687b"/><stop offset="1" stop-color="#252d34"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".28" y2="1">
+      <stop stop-color="#667681"/><stop offset=".52" stop-color="#2a3a47"/><stop offset="1" stop-color="#101c26"/>
+    </linearGradient>
+    <linearGradient id="chrome" x2=".43" y2="1">
+      <stop stop-color="#fafafa"/><stop offset=".37" stop-color="#969fa8"/><stop offset=".64" stop-color="#515965"/><stop offset="1" stop-color="#d3d8dc"/>
+    </linearGradient>
+    <radialGradient id="rubber">
+      <stop offset=".62" stop-color="#030609"/><stop offset=".76" stop-color="#202328"/><stop offset=".94" stop-color="#0e1114"/><stop offset="1" stop-color="#05080a"/>
+    </radialGradient>
+    <radialGradient id="shadow"><stop stop-color="#030b10"/><stop offset="1" stop-color="#030b10" stop-opacity="0"/></radialGradient>
+    <path id="spoke" d="M-5-7l-4-31 6-2 4 25 6-24 5 2-6 31Z" fill="url(#chrome)" stroke="#424c55" stroke-width=".8"/>
+    <g id="wheel">
+      <circle r="63" fill="url(#rubber)"/><circle r="56" fill="none" stroke="#262930"/>
+      <circle r="44" fill="url(#chrome)" stroke="#07090b" stroke-width="2"/>
+      <circle r="39" fill="#12171e" stroke="#fff" stroke-width="1.2"/>
+      <circle r="31" fill="#465057" stroke="#2d333b" stroke-width="3"/>
+      <path d="M18-19Q35-16 32 9L22 14Z" fill="#949ca0"/>
+      <use href="#spoke" transform="rotate(0)"/><use href="#spoke" transform="rotate(36)"/><use href="#spoke" transform="rotate(72)"/><use href="#spoke" transform="rotate(108)"/><use href="#spoke" transform="rotate(144)"/><use href="#spoke" transform="rotate(180)"/><use href="#spoke" transform="rotate(216)"/><use href="#spoke" transform="rotate(252)"/><use href="#spoke" transform="rotate(288)"/><use href="#spoke" transform="rotate(324)"/>
+      <circle r="13" fill="url(#chrome)" stroke="#353c42"/>
+      <circle cy="-9" r="2" fill="#20282e" transform="rotate(0)"/><circle cy="-9" r="2" fill="#20282e" transform="rotate(72)"/><circle cy="-9" r="2" fill="#20282e" transform="rotate(144)"/><circle cy="-9" r="2" fill="#20282e" transform="rotate(216)"/><circle cy="-9" r="2" fill="#20282e" transform="rotate(288)"/>
+      <circle r="5" fill="#38424c" stroke="#d1d6d7"/>
+    </g>
+  </defs>
+  <ellipse cx="505" cy="295" rx="490" ry="32" fill="url(#shadow)"/>
+  <path d="M75 224L891 214 864 268 163 267Z" fill="#060c12"/>
+  <path d="M48 241H82V250H48Z" fill="url(#chrome)"/>
+  <path fill="url(#typhoon)" stroke="#1b252e" stroke-width="2" d="M31 178L36 129Q39 119 58 118L168 112Q187 111 209 98L307 46Q332 32 364 30Q455 21 531 33Q558 36 585 54L706 132Q856 137 945 160Q963 165 968 178L970 205Q981 213 972 242L963 258L863 264Q860 224 848 205C820 160 744 164 727 218L719 266L316 265Q312 217 296 199C257 157 183 177 177 233L173 260L55 247Q29 244 27 226L25 191Z"/>
+  <path d="M39 130L179 124 236 120 704 133Q880 141 955 169L698 148 176 135 36 143" fill="#bec3c5" opacity=".45"/>
+  <path d="M178 115L311 45Q334 34 365 31L334 41 221 116Z" fill="#43505a"/>
+  <path d="M194 112L309 49 270 78 222 111Z" fill="#a2afb3"/>
+  <path d="M228 122L315 54Q335 40 371 38Q464 30 529 40Q553 43 578 59L691 135Z" fill="#111a21" stroke="url(#chrome)" stroke-width="4"/>
+  <path d="M250 115L321 59Q340 46 371 45L422 43 418 120Z M448 43Q518 41 546 53Q568 62 660 127L443 121Z" fill="url(#glass)"/>
+  <path fill="#899ca8" opacity=".16" d="M255 115L338 51 387 45 314 117ZM363 119L416 58 413 120ZM450 45L526 49 461 122H444Z"/>
+  <path d="M310 66L298 118M432 41L428 122M545 50L660 128" fill="none" stroke="#151e25" stroke-width="5"/>
+  <path d="M229 124L689 137" stroke="#f4f6f7" stroke-width="2"/>
+  <path d="M312 57Q244 114 242 126L238 163Q307 182 328 250L634 251Q652 223 651 149L657 136M431 40L428 122Q419 145 426 250M651 147L958 171M35 147L240 144 650 150" fill="none" stroke="#303b44" stroke-width="1.7"/>
+  <path d="M40 151L645 153 951 174" fill="none" stroke="#dfe4e6" stroke-width="1.6" opacity=".7"/>
+  <path d="M30 193L181 199M311 205L722 211M854 213L971 212" stroke="#333940" stroke-width="10"/>
+  <path d="M30 191L181 197M311 203L722 209M854 211L971 210" stroke="url(#chrome)" stroke-width="4"/>
+  <path d="M322 256L714 257M41 237L166 250M868 256L961 251" stroke="#b6bcc0" stroke-width="2"/>
+  <path d="M175 232C185 152 300 148 315 230M720 233C732 152 847 152 862 233" stroke="#b0b5b8" stroke-width="2.7" fill="none"/>
+  <path d="M32 139L95 140 87 169 31 172Z" fill="#741d28" stroke="#35242a" stroke-width="2"/>
+  <path d="M35 142H91L88 150H34Z" fill="#ea4b3b"/><path d="M33 154H88L87 158H33Z" fill="#fcb177"/>
+  <path d="M894 169L964 176 968 199 910 194Z" fill="#dbe3e6" stroke="#34404b" stroke-width="2"/>
+  <path d="M895 170L922 173 931 195 910 193Z" fill="#d99442"/>
+  <path d="M901 175L960 181" stroke="white" stroke-width="3"/>
+  <path d="M920 231L971 226 965 239 922 241Z" fill="#303941"/><path d="M926 232L946 231 944 238H927Z" fill="#d8dfe0"/>
+  <rect x="686" y="169" width="17" height="6" rx="3" fill="#ffb356" stroke="#54575b"/>
+  <rect x="123" y="153" width="35" height="28" rx="5" fill="none" stroke="#505962"/>
+  <path d="M647 135L602 130Q594 128 598 116Q618 107 637 119L644 128Z" fill="url(#typhoon)" stroke="#1b252e" stroke-width="2"/>
+  <path d="M602 119Q618 114 633 121" stroke="#d0d5d9" stroke-width="2" fill="none"/>
+  <g fill="url(#chrome)" stroke="#41474e" stroke-width="2">
+    <rect x="263" y="152" width="36" height="9" rx="4"/><rect x="450" y="157" width="36" height="9" rx="4"/>
+  </g>
+  <use href="#wheel" x="245" y="242"/><use href="#wheel" x="791" y="242"/>
+</svg>`
+
 function render(){
   const selectedUrgency=$('#urgency')?.value||''
   const previous=$('#filters')?new FormData($('#filters')):[]
   const {car:c,records,sample}=state
+  const personalDemo=sample&&c.brand==='Mazda'&&c.model==='CX-5'&&c.year===2020&&c.km===68420
+  const isCresta=personalDemo||(/^toyota$/i.test(c.brand)&&/^cresta[ -]?x90$/i.test(c.model))
   const queue=schedule(state)
   main.innerHTML=`
-    ${sample?'<aside>Вымышленные данные. При переходе на свою машину примеры будут удалены. '+btn('fresh','Начать свой журнал')+'</aside>':''}
+    ${sample?'<aside>История, расходы и план ТО — примеры. При создании журнала они будут удалены. '+btn('fresh','Начать свой журнал')+'</aside>':''}
     <div class="row"><h1>Моя машина</h1>${btn('repair','＋ Добавить запись','primary')}</div>
-    <div class="grid"><section class="car">
+    <div class="grid">${isCresta?`<section class="car cresta">
+        <div class="crestTop"><h2>Toyota Cresta <span>X90</span></h2></div>
+        <div class="motor">Свап · 2,0 л BEAMS</div>
+        ${crestaArt}
+        <div class="crestFoot">
+          <div><small>ТАЙФУН · 616</small><div>${personalDemo?'Год и пробег не указаны':c.year+' · '+n(c.km)+' км'}</div></div>
+          ${personalDemo?btn('fresh','Указать данные'):btn('car','Изменить карточку')}
+        </div></section>`:`<section class="car">
       <svg viewBox="0 0 400 180" aria-hidden="true">
       <path fill="#385359" d="M0 140L115 50 150 85 245 12 400 127V180H0Z"/>
       <path fill="#547171" d="M0 160L160 85 203 112 315 47 400 97V180H0Z"/>
@@ -95,7 +170,7 @@ function render(){
       <path stroke="#efffa2" stroke-width="8" d="M335 106L373 113"/>
       ${[107,310].map(x=>`<circle cx="${x}" cy="134" r="26" fill="#14202b"/><circle cx="${x}" cy="134" r="14" fill="#82929c" stroke="#fff" stroke-width="3"/>`).join('')}
       </svg>
-      <small>${c.year} ГОД</small><h2>${esc(c.brand)} ${esc(c.model)}</h2><b>${n(c.km)} км</b><br>${btn('car','Изменить карточку')}</section>
+      <small>${c.year} ГОД</small><h2>${esc(c.brand)} ${esc(c.model)}</h2><b>${n(c.km)} км</b><br>${btn('car','Изменить карточку')}</section>`}
       <section><h2>Ближайшее ТО</h2>${queue.length?task(queue[0],true):btn('task','Создать напоминание')}</section></div>
     <div class="stats">${expenses(records).map((v,i)=>`<section><span>${['За месяц','За год','За всё время'][i]}</span><b>${rub(v)}</b></section>`).join('')}</div>
     <div id="tools"><button id="print">Печать</button>
@@ -186,7 +261,7 @@ main.onclick=e=>{
   const group=a==='fresh'?'car':a==='done'?'task':a==='repeat'?'repair':a
   const key=group==='task'?'tasks':'records'
   const initial={date:today(),km:source.car.km,cost:0,labor:0,days:0,distance:0}
-  const obj=a==='fresh'?{}:group==='car'?source.car:id===undefined?initial:{...source[key][id]}
+  const obj=a==='fresh'?{brand:'Toyota',model:'Cresta X90'}:group==='car'?source.car:id===undefined?initial:{...source[key][id]}
   if(a==='repeat')Object.assign(obj,{date:today(),km:source.car.km})
   if(a==='done')Object.assign(obj,{date:today(),km:source.car.km})
   $('dialog h2').textContent=({car:'Карточка машины',fresh:'Начать свой журнал',repeat:'Повторить ремонт',repair:'Запись о ремонте',task:'Напоминание',done:'Отметить ТО',remove:'Удалить напоминание?',erase:'Удалить запись о ремонте?'})[a]

@@ -107,3 +107,21 @@ button.danger{background:#a43222;color:white}
 progress{display:block;width:min(220px,100%);height:12px;margin:12px 0;accent-color:#287959}.red~progress{accent-color:#ac3823}
 
 input[type=checkbox]{display:inline-block;width:20px;height:20px;vertical-align:middle;min-height:0}
+
+
+/* Toyota Cresta X90 */
+.car.cresta{
+  justify-content:space-between;
+  background:radial-gradient(ellipse at 60% 48%,#405865 0%,#233b47 50%,#132933 95%);
+  color:#d5e0e5;padding:22px 24px 18px
+}
+.cresta .crestTop h2{max-width:none;letter-spacing:-.7px;margin:0;font-size:clamp(23px,3vw,31px)}
+.cresta h2 span{color:#c0f56c}
+.cresta .motor{font-size:16px;letter-spacing:.25px;color:#e0e9ef;margin-top:3px}
+.car.cresta .cresta-art{display:block;width:100%;height:auto;position:static;z-index:auto;max-height:185px;align-self:center;margin:2px 0}
+.crestFoot{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}
+.crestFoot small{display:inline-flex;align-items:center;gap:7px;letter-spacing:1.2px;color:#f0f5f7;font-size:11px}
+.crestFoot small:before{content:"";width:13px;height:13px;border-radius:50%;background:linear-gradient(145deg,#d0dce5,#8ca4bc 50%,#5f7489);border:1px solid #ffffff66}
+.car.cresta button{max-width:100%;margin:0}
+@media(max-width:500px){.car.cresta{padding:18px 15px}.crestFoot{font-size:13px}.cresta .motor{font-size:14px}.car.cresta button{font-size:13px;padding:9px}}
+@media print{.car.cresta,.cresta .motor,.cresta h2 span,.crestFoot small{background:white;color:black}.car.cresta .cresta-art{display:none}}
