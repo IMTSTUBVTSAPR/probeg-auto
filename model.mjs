@@ -61,6 +61,7 @@ export function schedule({tasks,car},day=today()){
 
 export function matches(r,f={}){
   if((f.from&&r.date<f.from)||(f.to&&r.date>f.to))return false
+  if((f.low&&r.km<+f.low)||(f.high&&r.km>+f.high))return false
   const text=[r.issue,r.work,r.parts,r.date,r.date.split('-').reverse().join('.'),r.km].join(' ').toLowerCase()
   const normalize=s=>s.toLowerCase().replaceAll('ё','е')
   const haystack=normalize(text)

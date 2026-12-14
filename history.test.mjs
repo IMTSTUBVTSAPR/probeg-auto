@@ -22,3 +22,8 @@ test("Отбирать ремонты по включительным грани
   assert.ok(history.matches(row,{from:row.date,to:row.date}))
   assert.ok(!history.matches(other,{from:row.date}))
 })
+
+test("Ограничивать выборку показаниями одометра",()=>{
+  assert.ok(history.matches(other,{low:'500',high:'500'}))
+  assert.ok(!history.matches(row,{high:'0'}))
+})
