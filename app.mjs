@@ -26,6 +26,7 @@ function filterHistory(){
     item.hidden=!matches(state.records[item.dataset.index],filters)
     if(!item.hidden)found++
   }
+  $('#found').textContent='Найдено: '+found+' из '+state.records.length
   $('#empty').hidden=!state.records.length||found>0
 }
 function render(){
@@ -64,6 +65,7 @@ function render(){
     
 <button type="reset">Сбросить фильтры</button>
 </div></form>
+    <div id="found" role="status"></div>
     <p id="empty" hidden>Ничего не найдено</p>
     ${records.map((r,i)=>({...r,i})).sort((a,b)=>b.date.localeCompare(a.date)||b.km-a.km||b.i-a.i).map(r=>`
       <article data-index="${r.i}"><div>${date(r.date)}　·　${n(r.km)} км<h3>${esc(r.issue)}</h3>
