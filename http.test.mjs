@@ -1,0 +1,31 @@
+import {test,before,after} from 'node:test'
+import assert from 'node:assert/strict'
+import {spawn} from 'node:child_process'
+import {once} from 'node:events'
+import fs from 'node:fs'
+import {demo} from './model.mjs'
+
+let child,base,dir
+before(async()=>{
+  fs.mkdirSync('data',{recursive:true})
+  dir=fs.mkdtempSync('data/http-')
+  child=spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:'0',HOST:'127.0.0.1',DATA_DIR:dir}})
+  const [port]=await once(child.stdout,'data')
+  base='http://127.0.0.1:'+String(port).trim()
+})
+after(async()=>{
+  if(child.exitCode===null&&child.signalCode===null){
+    const exit=once(child,'exit')
+    child.kill()
+    await exit
+  }
+  fs.rmSync(dir,{recursive:true})
+})
+const request=(path='/api',options)=>fetch(base+path,options)
+const put=(body,headers={})=>request('/api',{method:'PUT',body,headers:{'Content-Type':'application/json',...headers}})
+
+test("Убедиться, что прямые запросы к файлам данных и Git закрыты",async()=>{
+  for(const path of ['/data/journal.json','/.git/config','/server.mjs','/README.md']){
+    assert.equal((await request(path)).status,404)
+  }
+})
