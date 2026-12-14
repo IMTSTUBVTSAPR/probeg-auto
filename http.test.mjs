@@ -93,3 +93,11 @@ test("Проверить отсутствие кэширования журна�
     assert.equal((await request(path)).headers.get('cache-control'),'no-store')
   }
 })
+
+test("Проверить одновременную отправку двух правок одной версии",async()=>{
+  const state=await (await request()).json()
+  const responses=await Promise.all([71000,72000].map(km=>put(JSON.stringify({...state,car:{...state.car,km}}))))
+  assert.deepEqual(responses.map(r=>r.status).sort(),[200,409])
+  const winner=await responses.find(r=>r.ok).json()
+  assert.deepEqual(await (await request()).json(),winner)
+})
