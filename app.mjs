@@ -209,7 +209,7 @@ main.onclick=e=>{
       else if(group!=='car'){
         list[a==='repeat'?list.length:id??list.length]=obj
         if(a==='done'&&$('#logDone').checked){
-          s.records.push({date:obj.date,km:obj.km,issue:'Плановое ТО',work:obj.name,parts:'',cost:0,labor:0})
+          s.records.push({date:obj.date,km:obj.km,issue:'Плановое ТО',work:obj.name,parts:$('#serviceParts').value.trim(),cost:+$('#serviceCost').value,labor:+$('#serviceLabor').value})
         }
         c.km=Math.max(c.km,obj.km)
       }
@@ -266,7 +266,14 @@ main.onclick=e=>{
   if(a==='done'){
     const label=document.createElement('label')
     label.innerHTML='<input type="checkbox" id="logDone"> Записать выполненное ТО в историю'
-    $('dialog section').append(label)
+    const invoice=document.createElement('div')
+    invoice.hidden=true
+    invoice.innerHTML='<label>Работы, ₽<input type="number" min="0" max="9999999" value="0" id="serviceLabor"></label><label>Запчасти<input id="serviceParts" maxlength="500"></label><label>Детали, ₽<input id="serviceCost" type="number" min="0" max="9999999" value="0"></label>'
+    $('dialog section').append(label,invoice)
+    $('#logDone').onchange=()=>{
+      invoice.hidden=!$('#logDone').checked
+      for(const field of invoice.querySelectorAll('input'))field.disabled=invoice.hidden
+    }
   }
   if(group==='repair'){
     const output=document.createElement('output')
