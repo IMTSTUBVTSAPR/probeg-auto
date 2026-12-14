@@ -98,5 +98,7 @@ export function report(rows){
   totals.span=mileage.length?Math.max(...mileage)-Math.min(...mileage):0
   totals.perThousand=totals.span?Math.round(1000*(totals.parts+totals.labor)/totals.span):null
   totals.range=dates.length?[dates[0],dates.at(-1)]:[]
+  const month=d=>Number(d.slice(0,4))*12+Number(d.slice(5,7))
+  totals.monthly=dates.length?Math.round((totals.labor+totals.parts)/(month(dates.at(-1))-month(dates[0])+1)):0
   return totals
 }

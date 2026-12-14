@@ -104,3 +104,7 @@ test("Оценивать затраты на тысячу километров �
 test("Выводить фактические границы периода в статистике",()=>{
   assert.deepEqual(history.report([row,other]).range,[other.date,row.date])
 })
+
+test("Рассчитать средние расходы за календарный месяц включая месяцы без ремонтов",()=>{
+  assert.equal(history.report([row,other]).monthly,29)
+})
