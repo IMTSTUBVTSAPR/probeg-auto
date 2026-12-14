@@ -93,3 +93,5 @@ button:disabled{opacity:.55;cursor:not-allowed}form[aria-busy] button{cursor:pro
 @media(pointer:coarse){button,select,input{min-height:44px}input,select{font-size:16px}nav a{display:flex;align-items:center;min-height:44px}}
 
 @media(forced-colors:active){button,section,small{border:1px solid CanvasText}svg{display:none}a{text-decoration:underline}meter{border:1px solid CanvasText}}
+
+@media(max-width:440px){nav{flex-wrap:wrap;height:auto;padding:14px 0;gap:8px 18px}nav strong{width:100%;font-size:20px}nav a{font-size:15px}.stats{grid-template-columns:1fr}.stats section{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;padding:8px 14px;font-size:14px}.stats{margin-bottom:12px}}
