@@ -1,4 +1,4 @@
-import {today,expenses,schedule,matches,order,report,periods,restore} from './model.mjs'
+import {today,expenses,schedule,matches,order,report,periods,restore,repairsCsv} from './model.mjs'
 const $=q=>document.querySelector(q)
 const main=$('main'), dialog=$('dialog'), form=$('dialog form')
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -40,6 +40,8 @@ function filterHistory(){
     item.hidden=!matches(state.records[item.dataset.index],filters)
     if(!item.hidden)visible.push(state.records[item.dataset.index])
   }
+  $('#csv').disabled=!visible.length
+  $('#csv').onclick=()=>download('repairs-'+today()+'.csv',repairsCsv(visible),'text/csv;charset=utf-8')
   const found=visible.length
   $('#found').textContent=invalid?'Начало диапазона больше конца':'Найдено: '+found+' из '+state.records.length+' · '+rub(expenses(visible)[2])
   const stats=report(visible)
@@ -103,6 +105,7 @@ function render(){
 </select></label>
 <button type="reset">Сбросить фильтры</button>
 </div></form>
+    <button id="csv">Скачать выборку CSV</button>
     <div id="found" role="status"></div>
     <details id="report"><summary>Статистика выборки</summary><dl></dl><label>Сгруппировать<select id="period"><option value="7">По месяцам</option><option value="4">По годам</option></select></label><div id="chart"></div></details>
     <p id="empty" hidden>Ничего не найдено</p>

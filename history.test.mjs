@@ -126,3 +126,10 @@ test("Восстанавливать проверенную копию с тек
 test("Читать архивы с меткой UTF-8 и отсекать слишком большие файлы до чтения",()=>{
   assert.equal(history.restore('\uFEFF'+JSON.stringify(history.demo()),1).rev,1)
 })
+
+test("Экспортировать видимые ремонты в CSV с экранированием формул и кавычек",()=>{
+  const text=history.repairsCsv([{...row,issue:'=1+1',parts:'А;"Б"'}])
+  assert.ok(text.includes("'=1+1"))
+  assert.ok(text.includes('А;""Б""'))
+  assert.ok(text.endsWith('"400"'))
+})

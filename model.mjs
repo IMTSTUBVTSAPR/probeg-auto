@@ -118,3 +118,16 @@ export function restore(raw,rev){
   validate(data)
   return {...data,rev}
 }
+
+export function csv(rows){
+  const quote=value=>{
+    const text=String(value)
+    const prefix=typeof value==='string'&&/^\s*[=+@-]/.test(text)?"'":''
+    return '"'+prefix+text.replaceAll('"','""')+'"'
+  }
+  return '\uFEFF'+rows.map(row=>row.map(quote).join(';')).join('\r\n')
+}
+export function repairsCsv(rows){
+  return csv([['Дата','Пробег, км','Причина','Работы','Цена работ','Запчасти','Цена деталей','Итого'],
+    ...rows.map(r=>[r.date,r.km,r.issue,r.work,r.labor,r.parts,r.cost,r.cost+r.labor])])
+}
