@@ -12,7 +12,8 @@ export function demo(){
 function check(ok,msg='Проверьте заполнение полей'){
   if(!ok) throw Error(msg)
 }
-const str=x=>typeof x==='string' && x.trim() && x.length<=500
+const clean=x=>typeof x==='string' && x.length<=500 && !/[\x00-\x1f\x7f]/.test(x)
+const str=x=>clean(x)&&x.trim().length>0
 const num=x=>Number.isInteger(x)&&x>=0&&x<=9999999
 export function validate(state){
   check(state && typeof state==='object' && !Array.isArray(state),'Ожидался объект журнала')
@@ -38,7 +39,7 @@ export function validate(state){
     check(dateOK(r.date),'Несуществующая дата ремонта')
     check(r.date<=today(),'Ремонт не может быть в будущем')
     check(dateOK(r.date)&&r.date<=today()&&num(r.km)&&r.km<=c.km,'Проверьте дату и пробег ремонта')
-    check(str(r.issue)&&str(r.work)&&typeof r.parts==='string'&&r.parts.length<=500&&num(r.labor)&&num(r.cost))
+    check(str(r.issue)&&str(r.work)&&clean(r.parts)&&num(r.labor)&&num(r.cost))
   }
 }
 function dateOK(x){

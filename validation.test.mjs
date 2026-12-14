@@ -67,3 +67,9 @@ test("Различать неверный шаг по пробегу и отсу
   s.tasks[0].distance=-1
   assert.throws(()=>validate(s),/в километрах/)
 })
+
+test("Текст из архива нельзя незаметно обрезать в однострочной форме",()=>{
+  const s=demo()
+  s.records[0].parts='фильтр\nмасло'
+  assert.throws(()=>validate(s))
+})
