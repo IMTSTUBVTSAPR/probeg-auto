@@ -53,3 +53,9 @@ test("Принимать явный UTF-8 в JSON и отклонять текс
   assert.equal((await put('{}',{'Content-Type':'text/plain'})).status,415)
   assert.equal((await put('{}',{'Content-Type':'application/json; charset=UTF-8'})).status,400)
 })
+
+test("Возвращать понятную ошибку синтаксиса JSON без фрагментов ввода",async()=>{
+  const res=await put('secret')
+  assert.equal(res.status,400)
+  assert.equal(await res.json(),'Не удалось прочитать JSON')
+})

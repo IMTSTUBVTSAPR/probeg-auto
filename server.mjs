@@ -41,7 +41,8 @@ http.createServer(async(req,res)=>{
       if(raw.length>2000000) return send(413,'Журнал слишком большой')
     }
     let data
-    try{data=JSON.parse(raw);validate(data)}catch(e){return send(400,e.message)}
+    try{data=JSON.parse(raw)}catch{return send(400,'Не удалось прочитать JSON')}
+    try{validate(data)}catch(e){return send(400,e.message)}
     if(data.rev!==read().rev) return send(409,'Данные изменились. Обновите страницу.')
     data.rev++
     save(data)
