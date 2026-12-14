@@ -230,6 +230,9 @@ main.onclick=e=>{
     }
     reading.oninput()
   }
+  for(const field of form.querySelectorAll('input[type=text][required]')){
+    field.oninput=()=>field.setCustomValidity(field.value&&!field.value.trim()?'Поле состоит из пробелов':'')
+  }
   dialog.dataset.origin=e.target.dataset.action
   dialog.showModal()
   const focus=form.querySelector('input')||$('#cancel')
