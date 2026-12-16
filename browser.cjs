@@ -61,3 +61,11 @@ scenario("сохранение рисунка после создания лич
   assert.equal(get().records.length,0)
   assert.equal(get().sample,false)
 })
+
+scenario("замена машины убирает рисунок и подпись двигателя",async({p,open,fill,submit})=>{
+  await open('fresh')
+  await fill({brand:'Test',model:'Sedan',year:1999,km:1})
+  await submit()
+  assert.equal(await p.locator('.cresta-art').count(),0)
+  assert.ok(!(await p.innerText('.car')).includes('BEAMS'))
+})
