@@ -45,8 +45,11 @@ function filterHistory(){
     [['low','high'],['min','max']].some(([lo,hi])=>filters[lo]&&filters[hi]&&+filters[lo]>+filters[hi])
   const items=Array.from(document.querySelectorAll('#history article'))
   const entry=item=>({...state.records[item.dataset.index],i:+item.dataset.index})
-  items.sort((a,b)=>order(entry(a),entry(b),filters.sort))
-  $('#history').append(...items)
+  if($('#history').dataset.order!==filters.sort){
+    items.sort((a,b)=>order(entry(a),entry(b),filters.sort))
+    $('#history').append(...items)
+    $('#history').dataset.order=filters.sort
+  }
   const visible=[]
   for(const item of items){
     item.hidden=!matches(state.records[item.dataset.index],filters)
