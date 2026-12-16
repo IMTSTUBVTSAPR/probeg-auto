@@ -197,3 +197,11 @@ scenario("настройка интервала готовой кнопкой",a
   assert.equal(await field('days').inputValue(),'365')
   assert.equal(await field('distance').inputValue(),'10000')
 })
+
+scenario("срочность после обновления пробега",async({p,open,fill,submit})=>{
+  await open('car')
+  await fill({km:69000})
+  await submit()
+  await p.selectOption('#urgency','due')
+  assert.equal(await p.locator('#tasks article:visible').count(),1)
+})
