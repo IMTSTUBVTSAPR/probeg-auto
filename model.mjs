@@ -132,7 +132,9 @@ export function restore(raw,rev){
   let data
   try{data=JSON.parse(raw.replace(/^\uFEFF/,''))}catch{throw Error('Не удалось прочитать JSON')}
   validate(data)
-  return {...data,rev}
+  const result={...data,rev}
+  if(JSON.stringify(result).length>2000000)throw Error('Копия превышает допустимый размер журнала')
+  return result
 }
 
 export function csv(rows){
