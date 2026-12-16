@@ -260,3 +260,11 @@ scenario("неверный файл не заменяет журнал",async({p
   assert.match(await p.innerText('#fileError'),/JSON/)
   assert.deepEqual(get(),initial)
 })
+
+scenario("отмена импорта после предпросмотра",async({p,initial,get})=>{
+  p.once('dialog',d=>d.dismiss())
+  const event=p.waitForEvent('dialog')
+  await p.setInputFiles('#file',{name:'copy.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(initial))})
+  await event
+  assert.deepEqual(get(),initial)
+})
