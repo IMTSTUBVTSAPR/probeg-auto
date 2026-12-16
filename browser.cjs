@@ -228,3 +228,12 @@ scenario("обратный диапазон цен",async({p,fill})=>{
   assert.match(await p.innerText('#found'),/диапазона/)
   assert.ok(await p.isDisabled('#csv'))
 })
+
+scenario("изменение нужной строки после сортировки",async({p,fill,submit,initial,get})=>{
+  await p.selectOption('[name=sort]','old')
+  await p.locator('#history article').first().locator('button').first().click()
+  await fill({labor:9})
+  await submit()
+  assert.equal(get().records[2].labor,9)
+  assert.deepEqual(get().records[0],initial.records[0])
+})
