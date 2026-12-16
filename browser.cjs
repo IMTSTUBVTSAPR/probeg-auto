@@ -213,3 +213,11 @@ scenario("сохранение выбранной срочности после 
   assert.equal(await p.inputValue('#urgency'),'near')
   await p.waitForSelector('#noTasks')
 })
+
+scenario("сброс комбинации условий поиска",async({p,fill})=>{
+  await p.fill('#search','нет совпадений')
+  await p.selectOption('[name=paid]','no')
+  await p.click('[type=reset]')
+  await p.waitForSelector('#history article:visible')
+  assert.equal(await p.locator('#history article:visible').count(),3)
+})
