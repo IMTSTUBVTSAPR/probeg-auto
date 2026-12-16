@@ -167,3 +167,10 @@ test("выгрузка напоминания только по километр
   state.tasks=[{name:'ТО',km:2500,date:'2023-04-04',distance:500,days:0}]
   assert.ok(m.tasksCsv(state).endsWith(';"";"3000"'))
 })
+
+test("совместное применение фильтров оплаты, гарантии и пробега",()=>{
+  const filters={paid:'yes',guarantee:'active',low:'1500',min:'1000',q:'ТО'}
+  const active={...row,warranty:m.today()}
+  const rows=[active,row,{...active,km:1400},{...active,cost:0}]
+  assert.deepEqual(rows.filter(r=>m.matches(r,filters)),[active])
+})
