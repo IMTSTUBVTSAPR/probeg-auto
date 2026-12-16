@@ -241,7 +241,9 @@ function render(){
     try{
       $('#fileError').textContent=''
       if(file.size>12000000)throw Error('Файл превышает 12 МБ')
-      const data=restore(await file.text(),state.rev)
+      const version=state.rev
+      const data=restore(await file.text(),version)
+      if(state.rev!==version)throw Error('Журнал изменился. Выберите копию повторно.')
       const description=[data.car.brand+' '+data.car.model+' · '+data.car.year,
         n(data.car.km)+' км','Ремонтов: '+data.records.length+', напоминаний: '+data.tasks.length,
         data.sample?'Демонстрационные данные':'Личный журнал',
