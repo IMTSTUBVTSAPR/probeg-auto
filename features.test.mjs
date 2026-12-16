@@ -161,3 +161,9 @@ test("формулы под видом реквизитов мастерской
     assert.ok(text.includes("'  "+prefix+'ABC'))
   }
 })
+
+test("выгрузка напоминания только по километражу",()=>{
+  const state=m.demo()
+  state.tasks=[{name:'ТО',km:2500,date:'2023-04-04',distance:500,days:0}]
+  assert.ok(m.tasksCsv(state).endsWith(';"";"3000"'))
+})
