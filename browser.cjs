@@ -166,3 +166,9 @@ scenario("проверка нулевых интервалов ТО",async({open
   await fill({distance:1})
   assert.ok(await field('days').evaluate(x=>x.checkValidity()))
 })
+
+scenario("предварительный срок только по пробегу",async({p,open,fill})=>{
+  await open('task')
+  await fill({distance:80})
+  assert.match((await p.innerText('dialog output')).replace(/\s/g,''),/68500км/)
+})
