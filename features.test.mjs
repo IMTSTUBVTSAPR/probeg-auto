@@ -146,3 +146,11 @@ test("календарный день на границе часового по�
   local.setMinutes(-1)
   assert.equal(m.today(local),'2023-12-31')
 })
+
+test("повторные ремонты с одинаковой датой и пробегом",()=>{
+  const rows=[1,3,2].map(i=>({...row,i}))
+  rows.sort((a,b)=>m.order(a,b,'expensive'))
+  assert.deepEqual(rows.map(r=>r.i),[3,2,1])
+  assert.equal(m.report(rows).visits,1)
+  assert.equal(m.expenses(rows,row.date)[0],4500)
+})
