@@ -69,3 +69,10 @@ scenario("замена машины убирает рисунок и подпи�
   assert.equal(await p.locator('.cresta-art').count(),0)
   assert.ok(!(await p.innerText('.car')).includes('BEAMS'))
 })
+
+scenario("отмена удаления с клавиатуры",async({p,open,initial,get})=>{
+  await open('erase:0')
+  await p.keyboard.press('Escape')
+  await p.waitForSelector('dialog',{state:'hidden'})
+  assert.deepEqual(get(),initial)
+})
