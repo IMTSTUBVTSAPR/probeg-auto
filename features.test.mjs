@@ -174,3 +174,13 @@ test("совместное применение фильтров оплаты, �
   const rows=[active,row,{...active,km:1400},{...active,cost:0}]
   assert.deepEqual(rows.filter(r=>m.matches(r,filters)),[active])
 })
+
+test("неизменность исходной истории при вычислении статистики",()=>{
+  const s=m.demo()
+  const original=structuredClone(s)
+  m.report(s.records)
+  m.periods(s.records)
+  m.schedule(s)
+  m.repairsCsv(s.records)
+  assert.deepEqual(s,original)
+})
