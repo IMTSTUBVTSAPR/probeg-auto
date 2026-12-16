@@ -113,3 +113,13 @@ scenario("сохранение ввода при отказе сервера",as
   assert.equal(await field('work').inputValue(),'Проверка')
   assert.deepEqual(get(),initial)
 })
+
+scenario("повтор после сбоя без двойной записи",async({p,open,submit,get,fail})=>{
+  fail(409)
+  await open('repeat:0')
+  await p.click('dialog .primary')
+  await p.waitForSelector('dialog [role=alert]')
+  fail(0)
+  await submit()
+  assert.equal(get().records.length,4)
+})
