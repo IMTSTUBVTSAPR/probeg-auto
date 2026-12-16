@@ -202,6 +202,7 @@ function render(){
       <article data-index="${r.i}"><div>${date(r.date)}　·　${n(r.km)} км<h3>${esc(r.issue)}</h3>
       ${r.shop?'Мастерская: '+esc(r.shop)+'<br>':''}
       ${r.invoice?'Номер заказ-наряда: '+esc(r.invoice)+'<br>':''}
+      ${r.partNo?'Артикул детали: '+esc(r.partNo)+'<br>':''}
       Работы — ${esc(r.work)} · ${rub(r.labor)}<br>Запчасти — ${esc(r.parts||'нет')} · ${rub(r.cost)}</div>
       <div><b>${rub(r.labor+r.cost)}</b>${btn('repair:'+r.i,'Изменить','',r.issue+' '+date(r.date))+btn('repeat:'+r.i,'Повторить','',r.issue)+btn('erase:'+r.i,'Удалить','',r.issue+' '+date(r.date))}</div></article>`).join('')||'<p>Добавьте первый ремонт, чтобы начать учитывать расходы.</p>'+btn('repair','Записать ремонт')}</section>
     <section id="tasks" tabindex="-1"><div class="row"><h2>Обслуживание · ${queue.length}</h2>${btn('task','＋ Напоминание')}</div>
@@ -251,10 +252,10 @@ function render(){
 }
 const number=(key,label)=>[key,label,'number']
 const base=[['date','Дата','date'],number('km','Пробег, км')]
-const optional=['invoice','shop','parts']
+const optional=['partNo','invoice','shop','parts']
 const fields={
   car:[['brand','Марка'],['model','Модель'],number('year','Год выпуска'),number('km','Пробег, км')],
-  repair:[...base,['invoice','Номер заказ-наряда (необязательно)'],['shop','Мастерская (необязательно)'],['issue','Неисправность или причина'],['work','Выполненные работы'],number('labor','Цена работ, ₽'),['parts','Запчасти (если были)'],number('cost','Цена запчастей, ₽')],
+  repair:[...base,['partNo','Артикул детали (необязательно)'],['invoice','Номер заказ-наряда (необязательно)'],['shop','Мастерская (необязательно)'],['issue','Неисправность или причина'],['work','Выполненные работы'],number('labor','Цена работ, ₽'),['parts','Запчасти (если были)'],number('cost','Цена запчастей, ₽')],
   task:[['name','Название ТО'],...base,number('days','Интервал, дней'),number('distance','Интервал, км')]
 }
 main.onclick=e=>{

@@ -18,3 +18,11 @@ test("Добавить поле «Номер заказ-наряда» в рем
   s.records[0].invoice=42
   assert.throws(()=>m.validate(s))
 })
+
+test("Добавить поле «Артикул детали» в ремонт и полнотекстовый поиск",()=>{
+  const s=m.demo();s.records[0].partNo='Маяк'
+  m.validate(s)
+  assert.ok(m.matches(s.records[0],{q:'маяк'}))
+  s.records[0].partNo=42
+  assert.throws(()=>m.validate(s))
+})
