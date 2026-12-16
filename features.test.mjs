@@ -154,3 +154,10 @@ test("повторные ремонты с одинаковой датой и п
   assert.equal(m.report(rows).visits,1)
   assert.equal(m.expenses(rows,row.date)[0],4500)
 })
+
+test("формулы под видом реквизитов мастерской в CSV",()=>{
+  for(const prefix of ['=','+','-','@']){
+    const text=m.repairsCsv([{...row,shop:'  '+prefix+'ABC'}])
+    assert.ok(text.includes("'  "+prefix+'ABC'))
+  }
+})
