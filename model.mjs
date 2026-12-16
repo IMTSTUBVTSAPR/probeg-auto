@@ -133,8 +133,8 @@ export function csv(rows){
   return '\uFEFF'+rows.map(row=>row.map(quote).join(';')).join('\r\n')
 }
 export function repairsCsv(rows){
-  return csv([['Дата','Пробег, км','Причина','Работы','Цена работ','Запчасти','Цена деталей','Итого'],
-    ...rows.map(r=>[r.date,r.km,r.issue,r.work,r.labor,r.parts,r.cost,r.cost+r.labor])])
+  return csv([['Дата','Пробег, км','Причина','Мастерская','Заказ-наряд','Артикул','Гарантия до','Заметка','Работы','Цена работ','Запчасти','Цена деталей','Итого'],
+    ...rows.map(r=>[r.date,r.km,r.issue,r.shop||'',r.invoice||'',r.partNo||'',r.warranty||'',r.note||'',r.work,r.labor,r.parts,r.cost,r.cost+r.labor])])
 }
 
 export function tasksCsv(state){

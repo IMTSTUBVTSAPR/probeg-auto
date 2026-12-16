@@ -39,3 +39,7 @@ test("Учитывать срок гарантии с проверкой дат�
   const s=m.demo();s.records[0].warranty='2000-01-01'
   assert.throws(()=>m.validate(s),/гарантии/)
 })
+
+test("Включить документы и гарантию в выгрузку ремонта",()=>{
+  assert.match(m.repairsCsv([{...row,invoice:'А-01',shop:'Гараж'}]),/Гараж.*А-01/)
+})
