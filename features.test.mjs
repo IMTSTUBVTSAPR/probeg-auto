@@ -1,0 +1,12 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import * as m from './model.mjs'
+const row={issue:'ТО',work:'Ремонт',parts:'',km:2000,date:'2024-01-01',cost:1200,labor:300}
+
+test("Добавить поле «Мастерская» в ремонт и полнотекстовый поиск",()=>{
+  const s=m.demo();s.records[0].shop='Маяк'
+  m.validate(s)
+  assert.ok(m.matches(s.records[0],{q:'маяк'}))
+  s.records[0].shop=42
+  assert.throws(()=>m.validate(s))
+})

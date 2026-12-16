@@ -200,6 +200,7 @@ function render(){
     <p id="empty" hidden>Ничего не найдено</p>
     ${records.map((r,i)=>({...r,i})).map(r=>`
       <article data-index="${r.i}"><div>${date(r.date)}　·　${n(r.km)} км<h3>${esc(r.issue)}</h3>
+      ${r.shop?'Мастерская: '+esc(r.shop)+'<br>':''}
       Работы — ${esc(r.work)} · ${rub(r.labor)}<br>Запчасти — ${esc(r.parts||'нет')} · ${rub(r.cost)}</div>
       <div><b>${rub(r.labor+r.cost)}</b>${btn('repair:'+r.i,'Изменить','',r.issue+' '+date(r.date))+btn('repeat:'+r.i,'Повторить','',r.issue)+btn('erase:'+r.i,'Удалить','',r.issue+' '+date(r.date))}</div></article>`).join('')||'<p>Добавьте первый ремонт, чтобы начать учитывать расходы.</p>'+btn('repair','Записать ремонт')}</section>
     <section id="tasks" tabindex="-1"><div class="row"><h2>Обслуживание · ${queue.length}</h2>${btn('task','＋ Напоминание')}</div>
@@ -249,9 +250,10 @@ function render(){
 }
 const number=(key,label)=>[key,label,'number']
 const base=[['date','Дата','date'],number('km','Пробег, км')]
+const optional=['shop','parts']
 const fields={
   car:[['brand','Марка'],['model','Модель'],number('year','Год выпуска'),number('km','Пробег, км')],
-  repair:[...base,['issue','Неисправность или причина'],['work','Выполненные работы'],number('labor','Цена работ, ₽'),['parts','Запчасти (если были)'],number('cost','Цена запчастей, ₽')],
+  repair:[...base,['shop','Мастерская (необязательно)'],['issue','Неисправность или причина'],['work','Выполненные работы'],number('labor','Цена работ, ₽'),['parts','Запчасти (если были)'],number('cost','Цена запчастей, ₽')],
   task:[['name','Название ТО'],...base,number('days','Интервал, дней'),number('distance','Интервал, км')]
 }
 main.onclick=e=>{
@@ -267,7 +269,7 @@ main.onclick=e=>{
   $('dialog h2').textContent=({car:'Карточка машины',fresh:'Начать свой журнал',repeat:'Повторить ремонт',repair:'Запись о ремонте',task:'Напоминание',done:'Отметить ТО',remove:'Удалить напоминание?',erase:'Удалить запись о ремонте?'})[a]
   $('dialog section').innerHTML=a==='erase'?esc(source.records[id].issue)+' · '+date(source.records[id].date)+' · '+rub(source.records[id].labor+source.records[id].cost)+'<p>Запись исчезнет из истории и расчёта расходов. Показание одометра сохранится.</p>':a==='remove'?esc(source.tasks[id].name)+'<p>Будущие сроки для этого ТО больше не появятся. История ремонтов останется.</p>':
     (group==='task'?'Укажите дату и пробег последнего ТО. Ноль отключает один из интервалов.':a==='fresh'?'После сохранения все демозаписи будут удалены.':'')+
-    fields[group].map(([key,label,type='text'])=>`<label>${label}<input name="${key}" type="${type}" value="${esc(obj[key]??'')}" ${key==='parts'?'':'required'} ${type==='number'?'min="0" max="9999999"':type==='date'?'max="'+today()+'"':'maxlength="500"'}></label>`).join('')
+    fields[group].map(([key,label,type='text'])=>`<label>${label}<input name="${key}" type="${type}" value="${esc(obj[key]??'')}" ${optional.includes(key)?'':'required'} ${type==='number'?'min="0" max="9999999"':type==='date'?'max="'+today()+'"':'maxlength="500"'}></label>`).join('')
   const destructive=['remove','erase'].includes(a)
   $('dialog .primary').textContent=destructive?'Удалить':a==='done'?'Подтвердить ТО':'Сохранить'
   $('dialog .primary').classList.toggle('danger',destructive)
