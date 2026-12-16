@@ -277,3 +277,10 @@ scenario("восстановление личной копии со старой
   assert.equal(get().rev,1)
   assert.equal(get().sample,false)
 })
+
+scenario("содержимое полной резервной копии",async({p,initial})=>{
+  const pending=p.waitForEvent('download')
+  await p.click('#backup')
+  const file=await pending
+  assert.deepEqual(JSON.parse(require('fs').readFileSync(await file.path())),initial)
+})
