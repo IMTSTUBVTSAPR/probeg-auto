@@ -145,6 +145,7 @@ const crestaArt=`<svg class="cresta-art" viewBox="0 0 1000 330" role="img" aria-
 </svg>`
 
 function render(){
+  const grouping=$('#period')?.value||'7'
   const reportOpen=$('#report')?.open||false
   const selectedUrgency=$('#urgency')?.value||''
   const previous=$('#filters')?new FormData($('#filters')):[]
@@ -258,6 +259,7 @@ function render(){
   $('#urgency').value=selectedUrgency
   $('#urgency').onchange()
   $('#report').open=reportOpen
+  $('#period').value=grouping
   $('#period').onchange=filterHistory
   $('#filters').oninput=filterHistory
   $('#filters').onreset=()=>setTimeout(filterHistory,0)
