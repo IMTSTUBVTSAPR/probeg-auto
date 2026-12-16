@@ -159,6 +159,7 @@ export function shopTotals(rows){
 }
 
 export function rangeFor(mode,day=today()){
+  if(mode==='rolling')return [new Date(Date.parse(day)-29*86400000).toISOString().slice(0,10),day]
   const start=day.slice(0,7)+'-01'
   if(mode==='month')return [start,day]
   if(mode==='year')return [day.slice(0,4)+'-01-01',day]
