@@ -1,0 +1,53 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const tests=[]
+function scenario(name,fn){tests.push({name,fn})}
+async function run(){
+  const m=await import('./model.mjs')
+  const browser=await chromium.launch({channel:'chrome'})
+  try{
+    for(const {name,fn} of tests){
+      const p=await browser.newPage()
+      const errors=[]
+      p.on('pageerror',err=>errors.push(err))
+      p.setDefaultTimeout(4000)
+      let state=m.demo()
+      if(['ограничение пробега по выполненным работам','срочность после обновления пробега'].includes(name))state.sample=false
+      const initial=structuredClone(state)
+      let failure=0
+      await p.route('**/api',route=>{
+        if(route.request().method()==='PUT'){
+          if(failure)return route.fulfill({status:failure,json:'Ошибка теста'})
+          const data=route.request().postDataJSON()
+          m.validate(data)
+          state=data
+          state.rev++
+        }
+        return route.fulfill({json:state})
+      })
+      const open=a=>p.click('[data-action="'+a+'"]')
+      const field=k=>p.locator('dialog [name="'+k+'"]')
+      const fill=async values=>{for(const [k,v] of Object.entries(values))await field(k).fill(String(v))}
+      const submit=async()=>{
+        await p.click('dialog .primary')
+        await p.waitForSelector('dialog',{state:'hidden'})
+      }
+      try{
+        await p.goto(process.env.TEST_URL||'http://127.0.0.1:3087/')
+        await p.waitForSelector('.car')
+        await fn({p,open,field,fill,submit,initial,get:()=>state,fail:n=>failure=n})
+        assert.deepEqual(errors,[])
+      }catch(e){console.error(name);throw e}
+      finally{await p.close()}
+    }
+    console.log(tests.length+' browser scenarios OK')
+  }finally{await browser.close()}
+}
+setImmediate(()=>run().catch(e=>{console.error(e);process.exitCode=1}))
+
+scenario("пустые показания при переходе от примера к Cresta",async({open,field})=>{
+  await open('fresh')
+  assert.equal(await field('year').inputValue(),'')
+  assert.equal(await field('km').inputValue(),'')
+  assert.equal(await field('model').inputValue(),'Cresta X90')
+})
