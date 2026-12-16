@@ -267,7 +267,7 @@ main.onclick=e=>{
   const key=group==='task'?'tasks':'records'
   const initial={date:today(),km:source.car.km,cost:0,labor:0,days:0,distance:0}
   const obj=a==='fresh'?{brand:'Toyota',model:'Cresta X90'}:group==='car'?source.car:id===undefined?initial:{...source[key][id]}
-  if(a==='repeat')Object.assign(obj,{date:today(),km:source.car.km})
+  if(a==='repeat')Object.assign(obj,{date:today(),km:source.car.km,invoice:'',note:''})
   if(a==='done')Object.assign(obj,{date:today(),km:source.car.km})
   $('dialog h2').textContent=({car:'Карточка машины',fresh:'Начать свой журнал',repeat:'Повторить ремонт',repair:'Запись о ремонте',task:'Напоминание',done:'Отметить ТО',remove:'Удалить напоминание?',erase:'Удалить запись о ремонте?'})[a]
   $('dialog section').innerHTML=a==='erase'?esc(source.records[id].issue)+' · '+date(source.records[id].date)+' · '+rub(source.records[id].labor+source.records[id].cost)+'<p>Запись исчезнет из истории и расчёта расходов. Показание одометра сохранится.</p>':a==='remove'?esc(source.tasks[id].name)+'<p>Будущие сроки для этого ТО больше не появятся. История ремонтов останется.</p>':
@@ -353,6 +353,14 @@ main.onclick=e=>{
     $('#logDone').onchange=()=>{
       invoice.hidden=!$('#logDone').checked
       for(const field of invoice.querySelectorAll('input'))field.disabled=invoice.hidden
+    }
+  }
+  if(group==='repair'){
+    const invoice=form.elements.namedItem('invoice')
+    const hint=document.createElement('span')
+    invoice.after(hint)
+    invoice.oninput=()=>{
+      hint.textContent=source.records.some((r,i)=>i!==Number(id)&&r.invoice&&r.invoice===invoice.value.trim())?'Такой номер уже есть в истории':''
     }
   }
   if(group==='repair'){
