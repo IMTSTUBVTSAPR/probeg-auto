@@ -268,3 +268,12 @@ scenario("отмена импорта после предпросмотра",asy
   await event
   assert.deepEqual(get(),initial)
 })
+
+scenario("восстановление личной копии со старой версией",async({p,initial,get})=>{
+  p.once('dialog',d=>d.accept())
+  const copy={...initial,rev:100,sample:false}
+  await p.setInputFiles('#file',{name:'copy.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(copy))})
+  await p.waitForSelector('aside',{state:'hidden'})
+  assert.equal(get().rev,1)
+  assert.equal(get().sample,false)
+})
