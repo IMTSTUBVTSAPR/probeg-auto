@@ -356,6 +356,12 @@ main.onclick=e=>{
     }
   }
   if(group==='repair'){
+    const shop=form.elements.namedItem('shop')
+    const choices=document.createElement('datalist')
+    choices.id='shops'
+    for(const name of new Set(source.records.map(r=>r.shop).filter(Boolean)))choices.append(new Option(name,name))
+    shop.setAttribute('list','shops')
+    shop.after(choices)
     const invoice=form.elements.namedItem('invoice')
     const hint=document.createElement('span')
     invoice.after(hint)
