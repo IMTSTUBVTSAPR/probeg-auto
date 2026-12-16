@@ -172,3 +172,14 @@ scenario("предварительный срок только по пробег
   await fill({distance:80})
   assert.match((await p.innerText('dialog output')).replace(/\s/g,''),/68500км/)
 })
+
+scenario("сохранение обслуживания с чеком",async({p,open,fill,submit,initial,get})=>{
+  await open('done:0')
+  await p.check('#logDone')
+  await p.fill('#serviceCost','450')
+  await p.fill('#serviceLabor','300')
+  await submit()
+  assert.equal(get().records.at(-1).cost,450)
+  assert.equal(get().records.at(-1).labor,300)
+  assert.equal(get().tasks[0].km,initial.car.km)
+})
