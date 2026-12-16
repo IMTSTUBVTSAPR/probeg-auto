@@ -154,7 +154,7 @@ function render(){
   const selectedUrgency=$('#urgency')?.value||''
   const previous=$('#filters')?new FormData($('#filters')):[]
   const {car:c,records,sample}=state
-  const personalDemo=sample&&c.brand==='Mazda'&&c.model==='CX-5'&&c.year===2020&&c.km===68420
+  const personalDemo=sample&&c.brand==='Mazda'&&c.model==='CX-5'&&c.year===2020
   const isCresta=personalDemo||(/^toyota$/i.test(c.brand)&&/^cresta[ -]?x90$/i.test(c.model))
   const queue=schedule(state)
   main.innerHTML=`
