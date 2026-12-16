@@ -237,3 +237,10 @@ scenario("изменение нужной строки после сортиро
   assert.equal(get().records[2].labor,9)
   assert.deepEqual(get().records[0],initial.records[0])
 })
+
+scenario("пересчёт диаграммы при поиске",async({p,fill})=>{
+  await p.click('#report summary')
+  await p.fill('#search','скрип')
+  assert.equal(await p.locator('#chart meter').count(),1)
+  assert.equal(await p.getAttribute('#chart meter','value'),'8000')
+})
