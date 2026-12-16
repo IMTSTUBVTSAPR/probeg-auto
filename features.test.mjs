@@ -120,3 +120,12 @@ test("восстановление полного профиля Cresta с до�
   state.records=[{...row,invoice:'А-3',shop:'Авто',warranty:'2025-01-01',partNo:'В-4',note:'Тест'}]
   assert.deepEqual(m.restore(JSON.stringify(state),5),{...state,rev:5})
 })
+
+test("даты обслуживания через границу года при отключённом одометре",()=>{
+  const s=m.demo()
+  s.tasks=[{date:'2024-12-31',days:1,distance:0,km:0}]
+  const [next]=m.schedule(s,'2025-01-01')
+  assert.equal(next.date,'2025-01-01')
+  assert.equal(next.rank,0)
+  assert.equal(next.km,Infinity)
+})
