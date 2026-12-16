@@ -184,3 +184,11 @@ test("неизменность исходной истории при вычис
   m.repairsCsv(s.records)
   assert.deepEqual(s,original)
 })
+
+test("недопустимая дата внутри копии не исправляется автоматически",()=>{
+  const s=m.demo()
+  s.tasks[0].date='2024-04-31'
+  assert.throws(()=>m.restore(JSON.stringify(s),2),/дату/)
+  s.tasks[0].date='2024-04-30'
+  assert.equal(m.restore(JSON.stringify(s),2).rev,2)
+})
