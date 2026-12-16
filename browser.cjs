@@ -190,3 +190,10 @@ scenario("отметка ТО без дополнительных расходо
   assert.deepEqual(get().records,initial.records)
   assert.equal(get().tasks[1].km,initial.car.km)
 })
+
+scenario("настройка интервала готовой кнопкой",async({p,open,field})=>{
+  await open('task')
+  await p.locator('dialog button').filter({hasText:'365'}).click()
+  assert.equal(await field('days').inputValue(),'365')
+  assert.equal(await field('distance').inputValue(),'10000')
+})
