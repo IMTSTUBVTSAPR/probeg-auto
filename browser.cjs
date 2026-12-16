@@ -140,3 +140,12 @@ scenario("заказ-наряд не переносится при повтор�
   assert.equal(await field('invoice').inputValue(),'')
   assert.equal(await field('shop').inputValue(),'Центр')
 })
+
+scenario("предупреждение о совпадении документов",async({p,open,fill,submit})=>{
+  await open('repair:0')
+  await fill({invoice:'121'})
+  await submit()
+  await open('repair:1')
+  await fill({invoice:'121'})
+  assert.match(await p.innerText('dialog'),/номер уже/)
+})
