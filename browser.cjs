@@ -205,3 +205,11 @@ scenario("срочность после обновления пробега",asy
   await p.selectOption('#urgency','due')
   assert.equal(await p.locator('#tasks article:visible').count(),1)
 })
+
+scenario("сохранение выбранной срочности после ТО",async({p,open,submit})=>{
+  await p.selectOption('#urgency','near')
+  await open('done:0')
+  await submit()
+  assert.equal(await p.inputValue('#urgency'),'near')
+  await p.waitForSelector('#noTasks')
+})
