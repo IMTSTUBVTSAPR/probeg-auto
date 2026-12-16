@@ -96,3 +96,7 @@ test("Снять ограничения дат с сохранением ост�
   const [from,to]=m.rangeFor('all')
   assert.ok(m.matches(row,{from,to,q:'ремонт'}))
 })
+
+test("Искать текст из копий с разным представлением составных букв",()=>{
+  assert.ok(m.matches({...row,work:'Ручной'},{q:'ручнои\u0306'}))
+})
