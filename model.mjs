@@ -37,6 +37,7 @@ export function validate(state){
     check(r.shop===undefined||clean(r.shop),'Мастерская: до 500 символов')
     check(r.invoice===undefined||clean(r.invoice),'Номер заказ-наряда: до 500 символов')
     check(r.partNo===undefined||clean(r.partNo),'Артикул детали: до 500 символов')
+    check(r.note===undefined||clean(r.note),'Заметка о ремонте: до 500 символов')
     check(num(r.labor),'Цена работ должна быть целым числом от 0 до 9999999 ₽')
     check(num(r.cost),'Цена запчастей должна быть целым числом от 0 до 9999999 ₽')
     check(dateOK(r.date),'Несуществующая дата ремонта')
@@ -68,7 +69,7 @@ export function matches(r,f={}){
   if((f.min&&r.cost+r.labor<+f.min)||(f.max&&r.cost+r.labor>+f.max))return false
   if(f.paid&&(f.paid==='yes')!==Boolean(r.cost+r.labor))return false
   if(f.parts&&(f.parts==='yes')!==Boolean(r.parts.trim()||r.cost))return false
-  const text=[r.issue,r.work,r.parts,r.partNo,r.invoice,r.shop,r.date,r.date.split('-').reverse().join('.'),r.km].join(' ').toLowerCase()
+  const text=[r.issue,r.work,r.parts,r.note,r.partNo,r.invoice,r.shop,r.date,r.date.split('-').reverse().join('.'),r.km].join(' ').toLowerCase()
   const normalize=s=>s.toLowerCase().replaceAll('ё','е')
   const haystack=normalize(text)
   return normalize(f.q||'').trim().split(/\s+/).every(word=>haystack.includes(word))

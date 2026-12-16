@@ -26,3 +26,11 @@ test("Добавить поле «Артикул детали» в ремонт 
   s.records[0].partNo=42
   assert.throws(()=>m.validate(s))
 })
+
+test("Добавить поле «Заметка о ремонте» в ремонт и полнотекстовый поиск",()=>{
+  const s=m.demo();s.records[0].note='Маяк'
+  m.validate(s)
+  assert.ok(m.matches(s.records[0],{q:'маяк'}))
+  s.records[0].note=42
+  assert.throws(()=>m.validate(s))
+})
