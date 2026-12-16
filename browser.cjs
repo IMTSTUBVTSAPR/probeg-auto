@@ -103,3 +103,13 @@ scenario("блокировка пробельной причины",async({open,
   await fill({issue:'   '})
   assert.ok(await field('issue').evaluate(x=>x.validity.customError))
 })
+
+scenario("сохранение ввода при отказе сервера",async({p,open,field,fill,initial,get,fail})=>{
+  fail(500)
+  await open('repair:0')
+  await fill({work:'Проверка'})
+  await p.click('dialog .primary')
+  await p.waitForSelector('dialog [role=alert]')
+  assert.equal(await field('work').inputValue(),'Проверка')
+  assert.deepEqual(get(),initial)
+})
