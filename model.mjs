@@ -148,3 +148,12 @@ export function tasksCsv(state){
   return csv([['ТО','База','Пробег','Дней','Километров','Срок','Целевой пробег'],
     ...schedule(state).map(({t,date})=>[t.name,t.date,t.km,t.days,t.distance,t.days?date:'',t.distance?t.km+t.distance:''])])
 }
+
+export function shopTotals(rows){
+  const groups=new Map()
+  for(const r of rows){
+    const key=r.shop||'Без мастерской'
+    groups.set(key,(groups.get(key)||0)+r.labor+r.cost)
+  }
+  return [...groups].sort((a,b)=>b[1]-a[1])
+}
