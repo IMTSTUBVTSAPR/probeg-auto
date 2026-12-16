@@ -131,3 +131,12 @@ scenario("вывод пользовательского текста без HTML
   assert.equal(await p.locator('#history em,#history img').count(),0)
   assert.ok((await p.innerText('#history')).includes('<em>ТО</em>'))
 })
+
+scenario("заказ-наряд не переносится при повторе",async({open,field,fill,submit})=>{
+  await open('repair:0')
+  await fill({invoice:'АБ',shop:'Центр'})
+  await submit()
+  await open('repeat:0')
+  assert.equal(await field('invoice').inputValue(),'')
+  assert.equal(await field('shop').inputValue(),'Центр')
+})
