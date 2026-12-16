@@ -158,3 +158,11 @@ scenario("проверка гарантии до отправки",async({p,open
   assert.match(await p.innerText('dialog'),/гарантии/)
   assert.deepEqual(get(),initial)
 })
+
+scenario("проверка нулевых интервалов ТО",async({open,field,fill})=>{
+  await open('task:0')
+  await fill({days:0,distance:0})
+  assert.ok(await field('days').evaluate(x=>!x.checkValidity()))
+  await fill({distance:1})
+  assert.ok(await field('days').evaluate(x=>x.checkValidity()))
+})
