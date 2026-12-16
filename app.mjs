@@ -9,7 +9,7 @@ const btn=(a,label,cls='',context='')=>`<button aria-label="${esc((label+' '+con
 let state,save
 async function api(data){
   let res
-  try{res=await fetch('/api',data?{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})}
+  try{res=await fetch('/api',{signal:AbortSignal.timeout(20000),...(data?{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})})}
   catch{throw Error('Нет соединения с сервером. Проверьте запуск «Пробега» и повторите попытку.')}
   let result
   try{result=await res.json()}catch{throw Error('Сервер вернул ответ в неизвестном формате. Проверьте адрес журнала.')}
