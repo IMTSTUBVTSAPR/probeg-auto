@@ -58,3 +58,7 @@ test("Различать покупки деталей и визиты с опл
   assert.ok(m.matches(row,{kind:'both'}))
   assert.ok(!m.matches({...row,labor:0,cost:0},{kind:'parts'}))
 })
+
+test("Сортировка ремонтов — сначала недорогие",()=>{
+  assert.ok(m.order({...row,cost:0},row,'cheap')<0)
+})
