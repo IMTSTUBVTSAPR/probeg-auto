@@ -34,3 +34,8 @@ test("Добавить поле «Заметка о ремонте» в ремо
   s.records[0].note=42
   assert.throws(()=>m.validate(s))
 })
+
+test("Учитывать срок гарантии с проверкой даты ремонта",()=>{
+  const s=m.demo();s.records[0].warranty='2000-01-01'
+  assert.throws(()=>m.validate(s),/гарантии/)
+})

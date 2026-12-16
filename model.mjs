@@ -38,6 +38,7 @@ export function validate(state){
     check(r.invoice===undefined||clean(r.invoice),'Номер заказ-наряда: до 500 символов')
     check(r.partNo===undefined||clean(r.partNo),'Артикул детали: до 500 символов')
     check(r.note===undefined||clean(r.note),'Заметка о ремонте: до 500 символов')
+    check(r.warranty===undefined||r.warranty===''||(dateOK(r.warranty)&&r.warranty>=r.date),'Проверьте срок гарантии')
     check(num(r.labor),'Цена работ должна быть целым числом от 0 до 9999999 ₽')
     check(num(r.cost),'Цена запчастей должна быть целым числом от 0 до 9999999 ₽')
     check(dateOK(r.date),'Несуществующая дата ремонта')
