@@ -251,6 +251,7 @@ function render(){
       if(!confirm(description.join('\n')))return
       state=await api(data)
       render()
+      notify('Журнал восстановлен из копии')
     }catch(error){$('#fileError').textContent=error.message}
   }
   $('#urgency').onchange=()=>{
