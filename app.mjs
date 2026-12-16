@@ -8,7 +8,9 @@ const date=s=>s.split('-').reverse().join('.')
 const btn=(a,label,cls='',context='')=>`<button aria-label="${esc((label+' '+context).trim())}" data-action="${a}" class="${cls}">${label}</button>`
 let state,save
 async function api(data){
-  const res=await fetch('/api',data?{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})
+  let res
+  try{res=await fetch('/api',data?{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})}
+  catch{throw Error('Нет соединения с сервером. Проверьте запуск «Пробега» и повторите попытку.')}
   const result=await res.json()
   if(!res.ok) throw Error(result)
   return result
