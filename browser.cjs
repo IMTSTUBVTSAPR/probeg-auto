@@ -76,3 +76,10 @@ scenario("отмена удаления с клавиатуры",async({p,open,i
   await p.waitForSelector('dialog',{state:'hidden'})
   assert.deepEqual(get(),initial)
 })
+
+scenario("возврат фокуса после редактирования",async({p,open,fill,submit})=>{
+  await open('repair:1')
+  await fill({labor:555})
+  await submit()
+  assert.equal(await p.evaluate(()=>document.activeElement.dataset.action),'repair:1')
+})
