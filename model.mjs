@@ -106,8 +106,12 @@ export function report(rows){
   const dates=[...new Set(rows.map(r=>r.date))].sort()
   totals.visits=dates.length
   totals.gap=dates.length<2?null:Math.round((Date.parse(dates.at(-1))-Date.parse(dates[0]))/86400000/(dates.length-1))
-  const mileage=rows.map(r=>r.km)
-  totals.span=mileage.length?Math.max(...mileage)-Math.min(...mileage):0
+  let min=Infinity,max=0
+  for(const r of rows){
+    min=Math.min(min,r.km)
+    max=Math.max(max,r.km)
+  }
+  totals.span=rows.length?max-min:0
   totals.perThousand=totals.span?Math.round(1000*(totals.parts+totals.labor)/totals.span):null
   totals.range=dates.length?[dates[0],dates.at(-1)]:[]
   const month=d=>Number(d.slice(0,4))*12+Number(d.slice(5,7))
