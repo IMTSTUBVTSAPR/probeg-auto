@@ -255,7 +255,7 @@ function render(){
   $('#urgency').onchange()
   $('#period').onchange=filterHistory
   $('#filters').oninput=filterHistory
-  $('#filters').onreset=()=>queueMicrotask(filterHistory)
+  $('#filters').onreset=()=>setTimeout(filterHistory,0)
   $('#filters').onsubmit=e=>e.preventDefault()
   filterHistory()
 }
