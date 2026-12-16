@@ -10,3 +10,11 @@ test("Добавить поле «Мастерская» в ремонт и по
   s.records[0].shop=42
   assert.throws(()=>m.validate(s))
 })
+
+test("Добавить поле «Номер заказ-наряда» в ремонт и полнотекстовый поиск",()=>{
+  const s=m.demo();s.records[0].invoice='Маяк'
+  m.validate(s)
+  assert.ok(m.matches(s.records[0],{q:'маяк'}))
+  s.records[0].invoice=42
+  assert.throws(()=>m.validate(s))
+})
