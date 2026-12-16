@@ -129,3 +129,13 @@ test("даты обслуживания через границу года пр�
   assert.equal(next.rank,0)
   assert.equal(next.km,Infinity)
 })
+
+test("приоритет просрочки по доле каждого интервала",()=>{
+  const state={car:{km:1200},tasks:[
+    {date:'2024-01-01',days:10,km:0,distance:2000},
+    {date:'2024-01-01',days:30,km:0,distance:1000}
+  ]}
+  const queue=m.schedule(state,'2024-01-12')
+  assert.deepEqual(queue.map(x=>x.i),[1,0])
+  assert.deepEqual(queue.map(x=>x.rank),[-0.2,-0.1])
+})
