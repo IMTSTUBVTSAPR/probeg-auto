@@ -139,3 +139,10 @@ test("приоритет просрочки по доле каждого инт�
   assert.deepEqual(queue.map(x=>x.i),[1,0])
   assert.deepEqual(queue.map(x=>x.rank),[-0.2,-0.1])
 })
+
+test("календарный день на границе часового пояса",()=>{
+  const local=new Date(2024,0,1,0,1)
+  assert.equal(m.today(local),'2024-01-01')
+  local.setMinutes(-1)
+  assert.equal(m.today(local),'2023-12-31')
+})
