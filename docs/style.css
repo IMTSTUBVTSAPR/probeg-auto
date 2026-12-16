@@ -1,0 +1,127 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4f3;color:#54646d;font:15px/1.5 "Segoe UI",sans-serif}
+header{background:#152831;color:white}
+nav,main{width:min(1060px,94%);margin:auto}
+nav,.row,aside,article,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{height:74px;gap:32px}
+strong{font-size:22px;margin-right:auto}
+i{background:#c0f56c;color:#152831;border-radius:10px;padding:2px 10px}
+a{color:#196652;font-weight:600;text-decoration:none}
+nav a{color:white}
+main{padding:22px 0 70px}
+aside{font-size:14px}
+h1,h2,h3,b{color:#172e35;line-height:1.2}
+h1{font-size:34px;letter-spacing:-1px}
+h2{font-size:22px;margin:0 0 15px}
+h3{margin:7px 0;font-size:19px}
+button,input{font:inherit;border:0;border-radius:12px;padding:10px 15px}
+button{color:#215849;background:#e7f2ef;font-weight:600;cursor:pointer;margin:3px}
+button:hover,a:hover{filter:brightness(.88)}
+.primary{background:#c0f56c;color:#142d26;padding:13px 20px}
+.grid,.stats{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+.stats{grid-template-columns:repeat(3,1fr)}
+section,dialog{background:white;border:1px solid #dfe7e5;border-radius:22px;padding:24px;margin-bottom:16px;overflow-wrap:anywhere;min-width:0}
+b{display:block;font-size:24px;margin:6px 0}
+.car{background:linear-gradient(120deg,#14252f,#2b484d);position:relative;isolation:isolate;overflow:hidden;color:#bdcdc9}
+.car h2,.car b{color:white;max-width:54%}
+.car h2{font-size:30px;margin:8px 0}
+.car button{background:#ffffff19;color:white}
+svg{position:absolute;bottom:0;right:0;width:54%;z-index:-1}
+small{display:inline-block;font-weight:700;color:#206345;background:#def6df;border-radius:8px;padding:4px 10px}
+.car small{color:#c0f56c;background:none;padding:0}
+article{border-top:1px solid #e4e9e9;padding:18px 0;flex-wrap:wrap}
+article:last-child{padding-bottom:0}
+article div:last-child{text-align:right}
+.red,[role=alert]{color:#a6361e;background:#fff0eb}
+dialog{margin:auto;width:min(480px,95vw);color:inherit}
+dialog::backdrop{background:#10263199}
+form section{padding:0;border:0;border-radius:0}
+label,input{display:block;width:100%}
+label{margin-top:9px}
+input{border:1px solid #ccd7d7;padding:8px}
+@media(max-width:760px){
+.grid{display:block}
+nav{gap:10px;font-size:12px}
+strong{font-size:16px}
+i{display:none}
+.row,aside{flex-wrap:wrap;margin:15px 0}
+h1,h2{font-size:21px;margin:0}
+button,.primary{font-size:14px;padding:10px}
+section{padding:16px}
+.stats{gap:5px;font-size:12px}
+.stats section{padding:12px 7px;border-radius:12px}
+.stats b{font-size:16px}
+svg{width:48%}
+.car h2{font-size:24px}
+article div:last-child{text-align:left}
+}
+article[hidden]{display:none}
+#search{margin:12px 0}
+
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;align-items:end;margin-bottom:12px}
+.filters label{min-width:0;font-size:14px}
+select{font:inherit;width:100%;padding:9px;border-radius:12px;border:1px solid #ccd7d7;background:white}
+
+summary{cursor:pointer;font-weight:600;color:#196652;padding:10px 0}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;background:#f1f6f5;padding:16px;border-radius:12px}
+dd{margin:0;color:#152831;font-weight:bold}
+
+.bar{display:grid;grid-template-columns:75px 1fr auto;align-items:center;gap:12px}.bar meter{width:100%;height:22px}
+
+#tools{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+
+input[hidden]{display:none}
+
+@media print{
+  header,svg,button,#filters,#report select,#report button,#tools{display:none!important}
+  body,.car,.stats section{background:white;color:black}
+  .car h2,.car b,.car small{color:black;max-width:none}
+  section{border:0;padding:6px;margin:0}
+  main{padding:0;width:100%}
+  article,.grid,.stats{break-inside:avoid}
+  h2{break-after:avoid}
+}
+
+.skip{position:absolute;left:8px;top:-100px;background:white;padding:14px;z-index:5}.skip:focus{top:6px}
+
+:focus-visible{outline:3px solid #1855c6;outline-offset:3px;box-shadow:0 0 0 3px white}main:focus{outline:none;box-shadow:none}
+
+#notice:not(:empty){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#152831;color:white;border-radius:12px;padding:12px 18px;z-index:3;max-width:95vw}
+
+button:disabled{opacity:.55;cursor:not-allowed}form[aria-busy] button{cursor:progress}
+
+@media(pointer:coarse){button,select,input{min-height:44px}input,select{font-size:16px}nav a{display:flex;align-items:center;min-height:44px}}
+
+@media(forced-colors:active){button,section,small{border:1px solid CanvasText}svg{display:none}a{text-decoration:underline}meter{border:1px solid CanvasText}}
+
+@media(max-width:440px){nav{flex-wrap:wrap;height:auto;padding:14px 0;gap:8px 18px}nav strong{width:100%;font-size:20px}nav a{font-size:15px}.stats{grid-template-columns:1fr}.stats section{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;padding:8px 14px;font-size:14px}.stats{margin-bottom:12px}}
+
+.car{display:flex;flex-direction:column;align-items:flex-start}.car br{display:none}.car button{margin-top:auto;max-width:52%}.car b{margin-bottom:16px}@media(max-width:460px){.car svg{width:40%}.car h2,.car button,.car b{max-width:60%}}
+
+#history,#tasks{scroll-margin:20px}
+
+output{display:block;color:#18533f;font-weight:700;font-size:18px;margin:12px 0}
+
+button.danger{background:#a43222;color:white}
+
+progress{display:block;width:min(220px,100%);height:12px;margin:12px 0;accent-color:#287959}.red~progress{accent-color:#ac3823}
+
+input[type=checkbox]{display:inline-block;width:20px;height:20px;vertical-align:middle;min-height:0}
+
+
+/* Toyota Cresta X90 */
+.car.cresta{
+  justify-content:space-between;
+  background:radial-gradient(ellipse at 60% 48%,#405865 0%,#233b47 50%,#132933 95%);
+  color:#d5e0e5;padding:22px 24px 18px
+}
+.cresta .crestTop h2{max-width:none;letter-spacing:-.7px;margin:0;font-size:clamp(23px,3vw,31px)}
+.cresta h2 span{color:#c0f56c}
+.cresta .motor{font-size:16px;letter-spacing:.25px;color:#e0e9ef;margin-top:3px}
+.car.cresta .cresta-art{display:block;width:100%;height:auto;position:static;z-index:auto;max-height:185px;align-self:center;margin:2px 0}
+.crestFoot{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}
+.crestFoot small{display:inline-flex;align-items:center;gap:7px;letter-spacing:1.2px;color:#f0f5f7;font-size:11px}
+.crestFoot small:before{content:"";width:13px;height:13px;border-radius:50%;background:linear-gradient(145deg,#d0dce5,#8ca4bc 50%,#5f7489);border:1px solid #ffffff66}
+.car.cresta button{max-width:100%;margin:0}
+@media(max-width:500px){.car.cresta{padding:18px 15px}.crestFoot{font-size:13px}.cresta .motor{font-size:14px}.car.cresta button{font-size:13px;padding:9px}}
+@media print{.car.cresta,.cresta .motor,.cresta h2 span,.crestFoot small{background:white;color:black}.car.cresta .cresta-art{display:none}}
