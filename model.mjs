@@ -72,6 +72,7 @@ export function matches(r,f={}){
   if(f.parts&&(f.parts==='yes')!==Boolean(r.parts.trim()||r.cost))return false
   if(f.guarantee&&f.guarantee!==(!r.warranty?'none':r.warranty>=today()?'active':'expired'))return false
   if(f.paper&&(f.paper==='has')!==Boolean(r.invoice))return false
+  if(f.kind&&f.kind!==(r.labor&&r.cost?'both':r.labor?'work':r.cost?'parts':'free'))return false
   const text=[r.issue,r.work,r.parts,r.note,r.partNo,r.invoice,r.shop,r.date,r.date.split('-').reverse().join('.'),r.km].join(' ').toLowerCase()
   const normalize=s=>s.toLowerCase().replaceAll('ё','е')
   const haystack=normalize(text)

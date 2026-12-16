@@ -53,3 +53,8 @@ test("Находить ремонты без номера документа",()
   assert.ok(!m.matches(row,{paper:'has'}))
   assert.ok(m.matches({...row,invoice:'1'},{paper:'has'}))
 })
+
+test("Различать покупки деталей и визиты с оплатой работы",()=>{
+  assert.ok(m.matches(row,{kind:'both'}))
+  assert.ok(!m.matches({...row,labor:0,cost:0},{kind:'parts'}))
+})

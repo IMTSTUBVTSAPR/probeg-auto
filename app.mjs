@@ -190,6 +190,7 @@ function render(){
     
 <label>Гарантия<select name="guarantee"><option value="">Все</option><option value="active">Действует</option><option value="expired">Истекла</option><option value="none">Нет срока</option></select></label>
 <label>Документы<select name="paper"><option value="">Все</option><option value="has">Есть заказ-наряд</option><option value="missing">Нет номера</option></select></label>
+<label>Тип затрат<select name="kind"><option value="">Все</option><option value="work">Только работы</option><option value="parts">Только детали</option><option value="both">Оба вида</option></select></label>
 <label>Порядок<select name="sort"><option value="">Сначала новые</option><option value="old">Сначала старые</option><option value="expensive">Сначала дорогие</option>
 <option value="km">По пробегу</option>
 </select></label>
