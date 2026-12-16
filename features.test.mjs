@@ -48,3 +48,8 @@ test("Отбирать действующие и истёкшие гаранти
   assert.ok(m.matches({...row,warranty:m.today()},{guarantee:'active'}))
   assert.ok(m.matches(row,{guarantee:'none'}))
 })
+
+test("Находить ремонты без номера документа",()=>{
+  assert.ok(!m.matches(row,{paper:'has'}))
+  assert.ok(m.matches({...row,invoice:'1'},{paper:'has'}))
+})
