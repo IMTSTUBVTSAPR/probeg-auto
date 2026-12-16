@@ -123,3 +123,11 @@ scenario("повтор после сбоя без двойной записи",a
   await submit()
   assert.equal(get().records.length,4)
 })
+
+scenario("вывод пользовательского текста без HTML-разметки",async({p,open,fill,submit})=>{
+  await open('repair:1')
+  await fill({issue:'<em>ТО</em>',note:'<img src=x>'})
+  await submit()
+  assert.equal(await p.locator('#history em,#history img').count(),0)
+  assert.ok((await p.innerText('#history')).includes('<em>ТО</em>'))
+})
