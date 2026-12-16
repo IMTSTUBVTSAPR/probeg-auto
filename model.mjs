@@ -70,6 +70,7 @@ export function matches(r,f={}){
   if((f.min&&r.cost+r.labor<+f.min)||(f.max&&r.cost+r.labor>+f.max))return false
   if(f.paid&&(f.paid==='yes')!==Boolean(r.cost+r.labor))return false
   if(f.parts&&(f.parts==='yes')!==Boolean(r.parts.trim()||r.cost))return false
+  if(f.guarantee&&f.guarantee!==(!r.warranty?'none':r.warranty>=today()?'active':'expired'))return false
   const text=[r.issue,r.work,r.parts,r.note,r.partNo,r.invoice,r.shop,r.date,r.date.split('-').reverse().join('.'),r.km].join(' ').toLowerCase()
   const normalize=s=>s.toLowerCase().replaceAll('ё','е')
   const haystack=normalize(text)

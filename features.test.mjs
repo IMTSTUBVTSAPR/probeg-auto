@@ -43,3 +43,8 @@ test("Учитывать срок гарантии с проверкой дат�
 test("Включить документы и гарантию в выгрузку ремонта",()=>{
   assert.match(m.repairsCsv([{...row,invoice:'А-01',shop:'Гараж'}]),/Гараж.*А-01/)
 })
+
+test("Отбирать действующие и истёкшие гарантии",()=>{
+  assert.ok(m.matches({...row,warranty:m.today()},{guarantee:'active'}))
+  assert.ok(m.matches(row,{guarantee:'none'}))
+})

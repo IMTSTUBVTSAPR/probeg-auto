@@ -188,6 +188,7 @@ function render(){
     
 <label>Запчасти<select name="parts"><option value="">Все визиты</option><option value="yes">С деталями</option><option value="no">Без деталей</option></select></label>
     
+<label>Гарантия<select name="guarantee"><option value="">Все</option><option value="active">Действует</option><option value="expired">Истекла</option><option value="none">Нет срока</option></select></label>
 <label>Порядок<select name="sort"><option value="">Сначала новые</option><option value="old">Сначала старые</option><option value="expensive">Сначала дорогие</option>
 <option value="km">По пробегу</option>
 </select></label>
