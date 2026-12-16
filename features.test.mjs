@@ -66,3 +66,7 @@ test("Сортировка ремонтов — сначала недороги�
 test("Сортировка ремонтов — дорогие детали",()=>{
   assert.ok(m.order({...row,cost:1500,labor:0},row,'partsFirst')<0)
 })
+
+test("Сортировка ремонтов — дорогие работы",()=>{
+  assert.ok(m.order({...row,labor:500,cost:0},row,'laborFirst')<0)
+})

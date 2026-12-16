@@ -86,6 +86,7 @@ export function order(a,b,key){
   if(key==='km')return b.km-a.km||latest
   if(key==='cheap')return a.cost+a.labor-b.cost-b.labor||latest
   if(key==='partsFirst')return b.cost-a.cost||latest
+  if(key==='laborFirst')return b.labor-a.labor||latest
   return latest
 }
 

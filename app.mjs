@@ -194,6 +194,7 @@ function render(){
 <label>Порядок<select name="sort"><option value="">Сначала новые</option><option value="old">Сначала старые</option><option value="expensive">Сначала дорогие</option>
 <option value="cheap">Сначала недорогие</option>
 <option value="partsFirst">Дорогие детали</option>
+<option value="laborFirst">Дорогие работы</option>
 <option value="km">По пробегу</option>
 </select></label>
 <button type="reset">Сбросить фильтры</button>
