@@ -83,3 +83,10 @@ scenario("возврат фокуса после редактирования",a
   await submit()
   assert.equal(await p.evaluate(()=>document.activeElement.dataset.action),'repair:1')
 })
+
+scenario("ограничение пробега по выполненным работам",async({open,field,fill,initial,get})=>{
+  await open('car')
+  await fill({km:1})
+  assert.ok(await field('km').evaluate(x=>x.validity.rangeUnderflow))
+  assert.deepEqual(get(),initial)
+})
