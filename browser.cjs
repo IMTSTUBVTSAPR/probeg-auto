@@ -51,3 +51,13 @@ scenario("пустые показания при переходе от прим�
   assert.equal(await field('km').inputValue(),'')
   assert.equal(await field('model').inputValue(),'Cresta X90')
 })
+
+scenario("сохранение рисунка после создания личного журнала",async({p,open,fill,submit,get})=>{
+  await open('fresh')
+  await fill({year:1994,km:45000})
+  await submit()
+  await p.reload()
+  await p.waitForSelector('.cresta-art')
+  assert.equal(get().records.length,0)
+  assert.equal(get().sample,false)
+})
