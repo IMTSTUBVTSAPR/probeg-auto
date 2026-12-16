@@ -221,3 +221,10 @@ scenario("сброс комбинации условий поиска",async({p,
   await p.waitForSelector('#history article:visible')
   assert.equal(await p.locator('#history article:visible').count(),3)
 })
+
+scenario("обратный диапазон цен",async({p,fill})=>{
+  await p.fill('[name=min]','500')
+  await p.fill('[name=max]','100')
+  assert.match(await p.innerText('#found'),/диапазона/)
+  assert.ok(await p.isDisabled('#csv'))
+})
