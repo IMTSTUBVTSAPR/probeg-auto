@@ -442,7 +442,17 @@ form.onsubmit=async e=>{
     form.removeAttribute('aria-busy')
   }
 }
-try{state=await api();render()}catch(err){main.textContent=err.message}
+async function loadJournal(){
+  main.textContent='Загрузка…'
+  try{state=await api();render()}catch(err){
+    const retry=document.createElement('button')
+    retry.textContent='Повторить загрузку'
+    retry.onclick=loadJournal
+    main.textContent=err.message
+    main.append(retry)
+  }
+}
+loadJournal()
 let renderedDay=today()
 setInterval(()=>{
   if(!dialog.open&&state&&renderedDay!==today()){
