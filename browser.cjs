@@ -244,3 +244,12 @@ scenario("пересчёт диаграммы при поиске",async({p,fill
   assert.equal(await p.locator('#chart meter').count(),1)
   assert.equal(await p.getAttribute('#chart meter','value'),'8000')
 })
+
+scenario("название мастерской в сводке как обычный текст",async({p,open,fill,submit})=>{
+  await open('repair:0')
+  await fill({shop:'<b>Сервис</b>'})
+  await submit()
+  await p.click('#report summary')
+  await p.selectOption('#period','shop')
+  assert.ok((await p.innerText('#chart')).includes('<b>Сервис</b>'))
+})
