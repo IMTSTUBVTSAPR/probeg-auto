@@ -97,3 +97,9 @@ scenario("итог до сохранения ремонта",async({p,open,fill,
   assert.match(await p.innerText('dialog output'),/150/)
   assert.deepEqual(get(),initial)
 })
+
+scenario("блокировка пробельной причины",async({open,field,fill})=>{
+  await open('repair:0')
+  await fill({issue:'   '})
+  assert.ok(await field('issue').evaluate(x=>x.validity.customError))
+})
