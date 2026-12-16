@@ -87,6 +87,7 @@ export function order(a,b,key){
   if(key==='cheap')return a.cost+a.labor-b.cost-b.labor||latest
   if(key==='partsFirst')return b.cost-a.cost||latest
   if(key==='laborFirst')return b.labor-a.labor||latest
+  if(key==='expires')return (a.warranty||'9999').localeCompare(b.warranty||'9999')||latest
   return latest
 }
 

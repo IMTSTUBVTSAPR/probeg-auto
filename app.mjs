@@ -195,6 +195,7 @@ function render(){
 <option value="cheap">Сначала недорогие</option>
 <option value="partsFirst">Дорогие детали</option>
 <option value="laborFirst">Дорогие работы</option>
+<option value="expires">Конец гарантии</option>
 <option value="km">По пробегу</option>
 </select></label>
 <button type="reset">Сбросить фильтры</button>

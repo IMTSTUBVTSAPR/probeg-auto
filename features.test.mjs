@@ -70,3 +70,7 @@ test("Сортировка ремонтов — дорогие детали",()=
 test("Сортировка ремонтов — дорогие работы",()=>{
   assert.ok(m.order({...row,labor:500,cost:0},row,'laborFirst')<0)
 })
+
+test("Сортировка ремонтов — конец гарантии",()=>{
+  assert.ok(m.order({...row,warranty:'2025-01-01'},row,'expires')<0)
+})
