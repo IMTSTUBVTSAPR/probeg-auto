@@ -253,3 +253,10 @@ scenario("название мастерской в сводке как обыч�
   await p.selectOption('#period','shop')
   assert.ok((await p.innerText('#chart')).includes('<b>Сервис</b>'))
 })
+
+scenario("неверный файл не заменяет журнал",async({p,initial,get})=>{
+  await p.setInputFiles('#file',{name:'bad.json',mimeType:'application/json',buffer:Buffer.from('bad')})
+  await p.waitForSelector('#fileError')
+  assert.match(await p.innerText('#fileError'),/JSON/)
+  assert.deepEqual(get(),initial)
+})
