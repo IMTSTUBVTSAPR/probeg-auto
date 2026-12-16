@@ -46,7 +46,8 @@ function filterHistory(){
   const items=Array.from(document.querySelectorAll('#history article'))
   const entry=item=>({...state.records[item.dataset.index],i:+item.dataset.index})
   if($('#history').dataset.order!==filters.sort){
-    items.sort((a,b)=>order(entry(a),entry(b),filters.sort))
+    const entries=new Map(items.map(item=>[item,entry(item)]))
+    items.sort((a,b)=>order(entries.get(a),entries.get(b),filters.sort))
     $('#history').append(...items)
     $('#history').dataset.order=filters.sort
   }
