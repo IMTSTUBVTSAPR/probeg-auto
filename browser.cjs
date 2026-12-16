@@ -149,3 +149,12 @@ scenario("предупреждение о совпадении документ�
   await fill({invoice:'121'})
   assert.match(await p.innerText('dialog'),/номер уже/)
 })
+
+scenario("проверка гарантии до отправки",async({p,open,fill,initial,get})=>{
+  await open('repair:0')
+  await fill({warranty:'2001-01-01'})
+  await p.click('dialog .primary')
+  await p.waitForSelector('dialog [role=alert]')
+  assert.match(await p.innerText('dialog'),/гарантии/)
+  assert.deepEqual(get(),initial)
+})
