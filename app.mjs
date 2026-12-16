@@ -1,4 +1,4 @@
-import {validate,today,expenses,schedule,matches,order,report,shopTotals,periods,restore,repairsCsv,tasksCsv,csv} from './model.mjs'
+import {validate,rangeFor,today,expenses,schedule,matches,order,report,shopTotals,periods,restore,repairsCsv,tasksCsv,csv} from './model.mjs'
 const $=q=>document.querySelector(q)
 const main=$('main'), dialog=$('dialog'), form=$('dialog form')
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -187,6 +187,7 @@ function render(){
 <button id="backup">Скачать копию JSON</button><button id="restore">Загрузить копию</button><input id="file" type="file" accept=".json" hidden><span id="fileError" role="alert"></span></div>
     <section id="history" tabindex="-1"><h2>История ремонта · ${records.length}</h2>
     <form id="filters"><input name="q" id="search" type="search" aria-label="Поиск по истории" placeholder="Поиск по работам, запчастям и датам">
+    <div id="ranges"><button type="button" value="month">Этот месяц</button><button type="button" value="previous">Прошлый месяц</button><button type="button" value="year">Этот год</button></div>
     <div class="filters"><label>С даты<input type="date" name="from"></label><label>По дату<input type="date" name="to"></label>
     
 <label>От, км<input type="number" min="0" name="low"></label><label>До, км<input type="number" min="0" name="high"></label>
@@ -268,6 +269,13 @@ function render(){
   $('#report').open=reportOpen
   $('#period').value=grouping
   $('#period').onchange=filterHistory
+  $('#ranges').onclick=e=>{
+    if(e.target.tagName!=='BUTTON')return
+    const [from,to]=rangeFor(e.target.value)
+    $('#filters').elements.from.value=from
+    $('#filters').elements.to.value=to
+    filterHistory()
+  }
   $('#filters').oninput=filterHistory
   $('#filters').onreset=()=>setTimeout(filterHistory,0)
   $('#filters').onsubmit=e=>e.preventDefault()

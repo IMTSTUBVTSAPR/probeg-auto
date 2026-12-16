@@ -157,3 +157,11 @@ export function shopTotals(rows){
   }
   return [...groups].sort((a,b)=>b[1]-a[1])
 }
+
+export function rangeFor(mode,day=today()){
+  const start=day.slice(0,7)+'-01'
+  if(mode==='month')return [start,day]
+  if(mode==='year')return [day.slice(0,4)+'-01-01',day]
+  const end=new Date(Date.parse(start)-86400000).toISOString().slice(0,10)
+  return [end.slice(0,7)+'-01',end]
+}
