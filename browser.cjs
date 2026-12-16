@@ -183,3 +183,10 @@ scenario("сохранение обслуживания с чеком",async({p,
   assert.equal(get().records.at(-1).labor,300)
   assert.equal(get().tasks[0].km,initial.car.km)
 })
+
+scenario("отметка ТО без дополнительных расходов",async({open,submit,initial,get})=>{
+  await open('done:1')
+  await submit()
+  assert.deepEqual(get().records,initial.records)
+  assert.equal(get().tasks[1].km,initial.car.km)
+})
