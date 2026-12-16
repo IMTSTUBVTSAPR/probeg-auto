@@ -112,3 +112,11 @@ test("Рассчитывать размах больших выборок без
 test("Отклонять неподходящий размер архива до подтверждения замены",()=>{
   assert.throws(()=>m.restore(JSON.stringify({...m.demo(),note:'x'.repeat(2000001)}),1),/размер/)
 })
+
+test("восстановление полного профиля Cresta с документами",()=>{
+  const state=m.demo()
+  state.car={brand:'Toyota',model:'Cresta X90',year:1994,km:100000}
+  state.sample=false
+  state.records=[{...row,invoice:'А-3',shop:'Авто',warranty:'2025-01-01',partNo:'В-4',note:'Тест'}]
+  assert.deepEqual(m.restore(JSON.stringify(state),5),{...state,rev:5})
+})
