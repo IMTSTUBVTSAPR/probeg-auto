@@ -90,3 +90,10 @@ scenario("ограничение пробега по выполненным ра
   assert.ok(await field('km').evaluate(x=>x.validity.rangeUnderflow))
   assert.deepEqual(get(),initial)
 })
+
+scenario("итог до сохранения ремонта",async({p,open,fill,initial,get})=>{
+  await open('repair')
+  await fill({cost:50,labor:100})
+  assert.match(await p.innerText('dialog output'),/150/)
+  assert.deepEqual(get(),initial)
+})
