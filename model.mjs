@@ -151,8 +151,8 @@ export function repairsCsv(rows){
 }
 
 export function tasksCsv(state){
-  return csv([['ТО','База','Пробег','Дней','Километров','Срок','Целевой пробег'],
-    ...schedule(state).map(({t,date})=>[t.name,t.date,t.km,t.days,t.distance,t.days?date:'',t.distance?t.km+t.distance:''])])
+  return csv([['ТО','База','Пробег','Дней','Километров','Осталось дней','Осталось км','Срок','Целевой пробег'],
+    ...schedule(state).map(({t,date,days,km})=>[t.name,t.date,t.km,t.days,t.distance,t.days?days:'',t.distance?km:'',t.days?date:'',t.distance?t.km+t.distance:''])])
 }
 
 export function shopTotals(rows){
