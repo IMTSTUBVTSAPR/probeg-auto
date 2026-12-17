@@ -187,7 +187,7 @@ function render(){
 <button id="backup">Скачать копию JSON</button><button id="restore">Загрузить копию</button><input id="file" type="file" accept=".json" hidden><span id="fileError" role="alert"></span></div>
     <section id="history" tabindex="-1"><h2>История ремонта · ${records.length}</h2>
     <form id="filters"><input name="q" id="search" type="search" aria-label="Поиск по истории" placeholder="Поиск по работам, запчастям и датам">
-    <div id="ranges"><button type="button" value="all">Любые даты</button><button type="button" value="quarter">Этот квартал</button><button type="button" value="rolling">30 дней</button><button type="button" value="month">Этот месяц</button><button type="button" value="previous">Прошлый месяц</button><button type="button" value="year">Этот год</button></div>
+    <div id="ranges"><button type="button" value="week">Эта неделя</button><button type="button" value="all">Любые даты</button><button type="button" value="quarter">Этот квартал</button><button type="button" value="rolling">30 дней</button><button type="button" value="month">Этот месяц</button><button type="button" value="previous">Прошлый месяц</button><button type="button" value="year">Этот год</button></div>
     <div class="filters"><label>С даты<input type="date" name="from"></label><label>По дату<input type="date" name="to"></label>
     
 <label>От, км<input type="number" min="0" name="low"></label><label>До, км<input type="number" min="0" name="high"></label>
