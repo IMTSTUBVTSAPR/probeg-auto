@@ -165,6 +165,10 @@ export function shopTotals(rows){
 }
 
 export function rangeFor(mode,day=today()){
+  if(mode==='week'){
+    const offset=(new Date(day).getUTCDay()+6)%7
+    return [new Date(Date.parse(day)-offset*86400000).toISOString().slice(0,10),day]
+  }
   if(mode==='rolling')return [new Date(Date.parse(day)-29*86400000).toISOString().slice(0,10),day]
   if(mode==='quarter')return [day.slice(0,5)+String(Math.floor((Number(day.slice(5,7))-1)/3)*3+1).padStart(2,'0')+'-01',day]
   if(mode==='all')return ['','']
