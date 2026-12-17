@@ -158,10 +158,13 @@ export function tasksCsv(state){
 export function shopTotals(rows){
   const groups=new Map()
   for(const r of rows){
-    const key=r.shop||'Без мастерской'
-    groups.set(key,(groups.get(key)||0)+r.labor+r.cost)
+    const name=r.shop?.trim().replace(/\s+/g,' ')||'Без мастерской'
+    const key=name.toLocaleLowerCase('ru')
+    const entry=groups.get(key)||[name,0]
+    entry[1]+=r.labor+r.cost
+    groups.set(key,entry)
   }
-  return [...groups].sort((a,b)=>b[1]-a[1])
+  return [...groups.values()].sort((a,b)=>b[1]-a[1])
 }
 
 export function rangeFor(mode,day=today()){
