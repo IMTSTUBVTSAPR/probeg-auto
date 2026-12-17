@@ -48,7 +48,7 @@ export function validate(state){
   }
 }
 function dateOK(x){
-  return typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().startsWith(x)
+  return typeof x==='string'&&!x.startsWith('0000-')&&/^\d{4}-\d\d-\d\d$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().startsWith(x)
 }
 export function expenses(records,day=today()){
   return [7,4,0].map(n=>records.reduce((sum,r)=>sum+(r.date.startsWith(day.slice(0,n))?r.labor+r.cost:0),0))
